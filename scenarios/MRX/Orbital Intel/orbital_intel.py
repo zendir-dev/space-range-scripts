@@ -113,20 +113,20 @@ scheduler.add_event(
 
 scheduler.add_event(
     name="Point Jammer to Singapore",
-    trigger_time=2610.0,
-    **commands.guidance_ground("Jammer", station="Singapore"),
+    trigger_time=700.0,
+    **commands.guidance_ground("Jammer", station="Madrid"),
 )
 
 scheduler.add_event(
     name="Start Jamming All Enemy Teams",
-    trigger_time=2620.0,
+    trigger_time=800.0,
     pre_trigger=live_jammer_args,
     **commands.jammer_start(frequencies=scenario.enemy_fallback_freqs, power=3.0),
 )
 
 scheduler.add_event(
     name="Stop Jamming",
-    trigger_time=4458.0,
+    trigger_time=2000.0,
     **commands.jammer_stop(),
 )
 scheduler.add_event(

@@ -1,0 +1,426 @@
+{
+  "metadata": {
+    "name": "SKYNET 5B RPO - Scene 2 Survey 150 km",
+    "description": "RED-1 parked ~150 km east of SKYNET 5B for the Day 1 survey stop.",
+    "brief": "# Filming state\nDay 1 survey. RED-1 holds ~150 km east, co-planar. A Guidance event at T+30s holds the imager Earth-pointed (listening / RF survey beat). Listening cones are an edit overlay. Speed ≤10x for the slew."
+  },
+  "simulation": {
+    "epoch": "2026/01/15 00:00:00",
+    "speed": 8.0,
+    "step_size": 0.1,
+    "integrator": "Euler",
+    "end_time": 900.0
+  },
+  "universe": {
+    "atmosphere": false,
+    "magnetosphere": false,
+    "gps": true,
+    "cloud_opacity": 0.4,
+    "cloud_contrast": 2.0,
+    "ambient_light": 0.3
+  },
+  "ground_stations": {
+    "locations": [
+      "Madrid",
+      "London",
+      "Athens",
+      "Ankara"
+    ],
+    "min_elevation": 5,
+    "max_range": 0,
+    "scale": 100
+  },
+  "teams": [
+    {
+      "enabled": true,
+      "id": 525001,
+      "password": "SKYNET5B",
+      "name": "Blue",
+      "key": 25,
+      "frequency": 8000.0,
+      "collection": "Blue",
+      "color": "#18D5FF"
+    },
+    {
+      "enabled": true,
+      "id": 525002,
+      "password": "RED1RPO",
+      "name": "Red",
+      "key": 71,
+      "frequency": 8015.0,
+      "collection": "Red",
+      "color": "#F87171"
+    }
+  ],
+  "assets": {
+    "space": [
+      {
+        "id": "SC_SKYNET_5B",
+        "name": "SKYNET 5B",
+        "orbit": {
+          "planet": "Earth",
+          "values": [
+            42164.0,
+            0.0,
+            5.2,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "offset": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "physics": {
+          "override_mass": true,
+          "mass": 2400.0,
+          "center_of_mass": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "inertia_tensor": [
+            [
+              200.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              200.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              200.0
+            ]
+          ]
+        },
+        "visualization": {
+          "mesh": "/ZendirAssetsSpace/Blueprints/Spacecraft/Landsat8/BP_Z_SC_Landsat8_Chassis",
+          "scale": 400.0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reflectivity": 0.5
+        },
+        "controller": {
+          "safe_fraction": 0.1,
+          "capture_tax": 0.001,
+          "downlink_tax": 0.01,
+          "ping_interval": 5.0,
+          "reset_interval": 30.0,
+          "jamming_multiplier": 1.0,
+          "enable_rpo_software": false
+        },
+        "components": [
+          {
+            "class": "Solar Panel",
+            "name": "SAW-5B Solar Array",
+            "mesh": "None",
+            "enabled": true,
+            "data": {
+              "Area": 2.0,
+              "Efficiency": 0.3,
+              "Mass": 20.0
+            }
+          },
+          {
+            "class": "Battery",
+            "name": "BAT-5B Li-Ion Module",
+            "mesh": "None",
+            "enabled": true,
+            "data": {
+              "Nominal Capacity": 200.0,
+              "Charge Fraction": 0.9,
+              "Mass": 25.0
+            }
+          },
+          {
+            "class": "Computer",
+            "name": "OBC-5B Flight Computer",
+            "mesh": "None",
+            "enabled": true,
+            "data": {
+              "Mass": 8.0
+            }
+          },
+          {
+            "class": "Reaction Wheels",
+            "name": "ADCS-5B Reaction Wheels",
+            "mesh": "None",
+            "enabled": true,
+            "data": {
+              "Mass": 15.0
+            }
+          },
+          {
+            "class": "GPS Sensor",
+            "name": "GNSS-5B Receiver",
+            "mesh": "None",
+            "enabled": true,
+            "data": {
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "Receiver",
+            "name": "RX-5B Command Receiver",
+            "mesh": "None",
+            "enabled": true,
+            "data": {
+              "Antenna Gain": 6.0,
+              "Mass": 3.0
+            }
+          },
+          {
+            "class": "Transmitter",
+            "name": "TX-5B X-Band Transmitter",
+            "mesh": "None",
+            "enabled": true,
+            "data": {
+              "Antenna Gain": 6.0,
+              "Bit Rate": 20000.0,
+              "Mass": 3.0
+            }
+          },
+          {
+            "class": "Storage",
+            "name": "SSR-5B Mission Recorder",
+            "mesh": "None",
+            "enabled": true,
+            "data": {
+              "Mass": 6.0
+            }
+          }
+        ]
+      },
+      {
+        "id": "SC_RED_1",
+        "name": "RED-1",
+        "orbit": {
+          "planet": "Earth",
+          "values": [
+            42164.0,
+            0.0,
+            5.2,
+            0.0,
+            0.0,
+            0.203831869
+          ],
+          "offset": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "physics": {
+          "override_mass": true,
+          "mass": 1800.0,
+          "center_of_mass": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "inertia_tensor": [
+            [
+              200.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              200.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              200.0
+            ]
+          ]
+        },
+        "visualization": {
+          "mesh": "/ZendirAssetsSpace/Blueprints/Spacecraft/ZenSat/BP_Z_SC_ZenSat_Chassis",
+          "scale": 400.0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reflectivity": 0.5
+        },
+        "controller": {
+          "safe_fraction": 0.1,
+          "capture_tax": 0.001,
+          "downlink_tax": 0.01,
+          "ping_interval": 5.0,
+          "reset_interval": 30.0,
+          "jamming_multiplier": 100.0,
+          "enable_rpo_software": false
+        },
+        "components": [
+          {
+            "class": "Solar Panel",
+            "name": "SAW-R1 Solar Array",
+            "mesh": "None",
+            "enabled": true,
+            "data": {
+              "Area": 2.0,
+              "Efficiency": 0.3,
+              "Mass": 20.0
+            }
+          },
+          {
+            "class": "Battery",
+            "name": "BAT-R1 Li-Ion Module",
+            "mesh": "None",
+            "enabled": true,
+            "data": {
+              "Nominal Capacity": 200.0,
+              "Charge Fraction": 0.9,
+              "Mass": 25.0
+            }
+          },
+          {
+            "class": "Computer",
+            "name": "OBC-R1 Flight Computer",
+            "mesh": "None",
+            "enabled": true,
+            "data": {
+              "Mass": 8.0
+            }
+          },
+          {
+            "class": "Reaction Wheels",
+            "name": "ADCS-R1 Reaction Wheels",
+            "mesh": "None",
+            "enabled": true,
+            "data": {
+              "Mass": 15.0
+            }
+          },
+          {
+            "class": "GPS Sensor",
+            "name": "GNSS-R1 Receiver",
+            "mesh": "None",
+            "enabled": true,
+            "data": {
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "Receiver",
+            "name": "RX-R1 Command Receiver",
+            "mesh": "None",
+            "enabled": true,
+            "data": {
+              "Antenna Gain": 6.0,
+              "Mass": 3.0
+            }
+          },
+          {
+            "class": "Transmitter",
+            "name": "TX-R1 Telemetry Transmitter",
+            "mesh": "None",
+            "enabled": true,
+            "data": {
+              "Antenna Gain": 6.0,
+              "Bit Rate": 20000.0,
+              "Mass": 3.0
+            }
+          },
+          {
+            "class": "Storage",
+            "name": "SSR-R1 Data Recorder",
+            "mesh": "None",
+            "enabled": true,
+            "data": {
+              "Mass": 6.0
+            }
+          },
+          {
+            "class": "Camera",
+            "name": "EO-R1 Inspection Imager",
+            "mesh": "None",
+            "enabled": true,
+            "data": {
+              "Sample Rate": 5.0,
+              "Mass": 8.0,
+              "Aperture": 40.0,
+              "Min Field Of View": 0.25,
+              "Field Of View": 2.0,
+              "Max Field Of View": 15.0,
+              "Focusing Distance": 60000.0,
+              "Resolution": [
+                1024,
+                1024
+              ]
+            },
+            "position": [
+              0.0,
+              -0.36,
+              -0.16
+            ],
+            "rotation": [
+              90.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    ],
+    "collections": [
+      {
+        "id": "Blue",
+        "space_assets": [
+          "SC_SKYNET_5B"
+        ]
+      },
+      {
+        "id": "Red",
+        "space_assets": [
+          "SC_RED_1"
+        ]
+      }
+    ],
+    "neutral": []
+  },
+  "objects": {
+    "ground": [],
+    "space": []
+  },
+  "events": [
+    {
+      "Enabled": true,
+      "Name": "RED-1 Holds Earth Point",
+      "Time": 30.0,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Guidance",
+      "Assets": [
+        "SC_RED_1"
+      ],
+      "Data": {
+        "Pointing": "nadir",
+        "Target": "EO-R1 Inspection Imager",
+        "Alignment": "+z",
+        "Planet": "earth"
+      }
+    }
+  ],
+  "questions": []
+}
