@@ -1,0 +1,960 @@
+{
+  "metadata": {
+    "name": "Operator Documentation Showcase",
+    "description": "A short two-team Space Range exercise built to expose the complete participant Operator UI for documentation screenshots. Each team receives one capability-rich spacecraft; both teams share a neutral docking target."
+  },
+  "simulation": {
+    "epoch": "2026/08/19 01:00:00",
+    "speed": 1.0,
+    "step_size": 0.1,
+    "integrator": "Euler",
+    "end_time": 1800.0
+  },
+  "universe": {
+    "atmosphere": false,
+    "magnetosphere": true,
+    "gps": true,
+    "cloud_opacity": 0.35,
+    "cloud_contrast": 2.5,
+    "ambient_light": 0.25
+  },
+  "ground_stations": {
+    "locations": [
+      "Canberra",
+      "Singapore",
+      "Dubai",
+      "Paris",
+      "Miami",
+      "Easter Island"
+    ],
+    "min_elevation": 0,
+    "max_range": 0,
+    "scale": 100
+  },
+  "teams": [
+    {
+      "enabled": true,
+      "id": 111111,
+      "password": "BLUE01",
+      "name": "Team Blue",
+      "key": 42,
+      "frequency": 612,
+      "collection": "Documentation Fleet",
+      "color": "#0050FF"
+    },
+    {
+      "enabled": true,
+      "id": 222222,
+      "password": "GREEN2",
+      "name": "Team Green",
+      "key": 87,
+      "frequency": 745,
+      "collection": "Documentation Fleet",
+      "color": "#00C853"
+    }
+  ],
+  "assets": {
+    "space": [
+      {
+        "id": "SC_DOCS",
+        "name": "Pathfinder",
+        "orbit": {
+          "planet": "Earth",
+          "values": [7200.0, 0.001, 51.6, 15.0, 0.0, 25.0],
+          "offset": [0.0, 0.0, 0.0, 0.0, 0.0, 0.001]
+        },
+        "physics": {
+          "override_mass": true,
+          "mass": 280.0,
+          "center_of_mass": [0.0, 0.0, 0.0],
+          "inertia_tensor": [
+            [30.0, 0.0, 0.0],
+            [0.0, 30.0, 0.0],
+            [0.0, 0.0, 30.0]
+          ],
+          "attitude": [0.0, 0.0, 0.0],
+          "attitude_rate": [0.0, 0.0, 0.0]
+        },
+        "visualization": {
+          "mesh": "/ZendirAssetsSpace/Blueprints/Spacecraft/ZenSat/BP_Z_SC_ZenSat_Chassis",
+          "scale": 1.0,
+          "offset": [0.0, 0.0, 0.12],
+          "reflectivity": 0.7,
+          "hide": false
+        },
+        "controller": {
+          "safe_fraction": 0.05,
+          "capture_tax": 0.0005,
+          "downlink_tax": 0.001,
+          "ping_interval": 3.0,
+          "reset_interval": 20.0,
+          "jamming_multiplier": 10.0,
+          "enable_rpo_software": true,
+          "enable_intercept": true,
+          "pid_k": 15.0,
+          "pid_p": 20.0,
+          "pid_ki": -1.0,
+          "pid_limit": -20.0
+        },
+        "power": {
+          "monitor": true,
+          "bus": [
+            {
+              "source_component": "Solar Panel +X",
+              "source_terminal": "out",
+              "target_component": "Battery",
+              "target_terminal": "out"
+            },
+            {
+              "source_component": "Solar Panel -X",
+              "source_terminal": "out",
+              "target_component": "Battery",
+              "target_terminal": "out"
+            },
+            {
+              "source_component": "Battery",
+              "source_terminal": "out",
+              "target_component": "Main Bus Switch",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Main Bus Switch",
+              "source_terminal": "out",
+              "target_component": "Main Bus Fuse",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Main Bus Fuse",
+              "source_terminal": "out",
+              "target_component": "Payload Diode",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Payload Diode",
+              "source_terminal": "out",
+              "target_component": "Payload Limiter",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Payload Limiter",
+              "source_terminal": "out",
+              "target_component": "Payload Regulator",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Payload Regulator",
+              "source_terminal": "out",
+              "target_component": "Camera Switch",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Camera Switch",
+              "source_terminal": "out",
+              "target_component": "Camera Load",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Camera Switch",
+              "source_terminal": "out",
+              "target_component": "Wide Field Camera",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Main Bus Fuse",
+              "source_terminal": "out",
+              "target_component": "Radio Switch",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Radio Switch",
+              "source_terminal": "out",
+              "target_component": "Transmitter",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Radio Switch",
+              "source_terminal": "out",
+              "target_component": "Jammer",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Main Bus Fuse",
+              "source_terminal": "out",
+              "target_component": "Feed Pump",
+              "target_terminal": "in"
+            }
+          ]
+        },
+        "fuel": {
+          "bus": [
+            {
+              "source_component": "Main Tank",
+              "source_terminal": "out",
+              "target_component": "Main Valve",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Main Valve",
+              "source_terminal": "out",
+              "target_component": "Feed Pump",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Feed Pump",
+              "source_terminal": "out",
+              "target_component": "Thruster +X",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "RCS Tank",
+              "source_terminal": "out",
+              "target_component": "RCS Valve",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "RCS Valve",
+              "source_terminal": "out",
+              "target_component": "Thruster +Z",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "RCS Tank",
+              "source_terminal": "out",
+              "target_component": "Aux Valve",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Aux Valve",
+              "source_terminal": "out",
+              "target_component": "Thruster -X",
+              "target_terminal": "in"
+            }
+          ]
+        },
+        "components": [
+          {
+            "class": "Solar Panel",
+            "name": "Solar Panel +X",
+            "enabled": true,
+            "position": [0.8, 0.276313, -0.2],
+            "rotation": [35.0, 0.0, 0.0],
+            "data": {
+              "Area": 0.5,
+              "Efficiency": 0.4,
+              "Mass": 8.0
+            },
+            "models": [
+              {
+                "class": "Solar Panel Degradation Error Model",
+                "enabled": true,
+                "data": {
+                  "Degradation Rate": 0.0
+                }
+              }
+            ]
+          },
+          {
+            "class": "Solar Panel",
+            "name": "Solar Panel -X",
+            "enabled": true,
+            "position": [-0.8, 0.276313, -0.2],
+            "rotation": [35.0, 0.0, 0.0],
+            "data": {
+              "Area": 0.5,
+              "Efficiency": 0.35,
+              "Mass": 8.0
+            }
+          },
+          {
+            "class": "Battery",
+            "name": "Battery",
+            "enabled": true,
+            "data": {
+              "Nominal Capacity": 120.0,
+              "Charge Fraction": 0.9,
+              "Mass": 8.0
+            },
+            "models": [
+              {
+                "class": "Intermittent Connection Error Model",
+                "enabled": true,
+                "data": {
+                  "Intermittent Mean": 0.0,
+                  "Intermittent Std": 0.0
+                }
+              },
+              {
+                "class": "Battery Leakage Error Model",
+                "enabled": true,
+                "data": {
+                  "Power Leakage Rate": 0.0
+                }
+              }
+            ]
+          },
+          {
+            "class": "Power Switch",
+            "name": "Main Bus Switch",
+            "enabled": true,
+            "data": {
+              "Is Open": false,
+              "Resistance": 0.01,
+              "Mass": 0.2
+            }
+          },
+          {
+            "class": "Power Fuse",
+            "name": "Main Bus Fuse",
+            "enabled": true,
+            "data": {
+              "Current Threshold": 50.0,
+              "Threshold Duration": 10.0,
+              "Reset Duration": 60.0,
+              "Resistance": 0.01,
+              "Mass": 0.2
+            }
+          },
+          {
+            "class": "Power Diode",
+            "name": "Payload Diode",
+            "enabled": true,
+            "data": {
+              "Resistance": 0.1,
+              "Mass": 0.1
+            }
+          },
+          {
+            "class": "Power Current Limiter",
+            "name": "Payload Limiter",
+            "enabled": true,
+            "data": {
+              "Current Limit": 8.0,
+              "Resistance": 0.01,
+              "Mass": 0.2
+            }
+          },
+          {
+            "class": "Power Voltage Regulator",
+            "name": "Payload Regulator",
+            "enabled": true,
+            "data": {
+              "Regulation Voltage": 28.0,
+              "Resistance": 0.1,
+              "Mass": 0.3
+            }
+          },
+          {
+            "class": "Power Switch",
+            "name": "Camera Switch",
+            "enabled": true,
+            "data": {
+              "Is Open": false,
+              "Resistance": 0.01,
+              "Mass": 0.2
+            }
+          },
+          {
+            "class": "Power Switch",
+            "name": "Radio Switch",
+            "enabled": true,
+            "data": {
+              "Is Open": false,
+              "Resistance": 0.01,
+              "Mass": 0.2
+            }
+          },
+          {
+            "class": "Power Sink",
+            "name": "Camera Load",
+            "enabled": true,
+            "data": {
+              "Is Active": true,
+              "Nominal Voltage Drop": 12.0,
+              "Nominal Power": 6.0,
+              "Resistance": 5.0,
+              "Mass": 0.2
+            }
+          },
+          {
+            "class": "Computer",
+            "name": "Computer",
+            "enabled": true,
+            "data": {
+              "Mass": 2.0
+            },
+            "models": [
+              {
+                "class": "Guidance Computer Noise Error Model",
+                "enabled": true,
+                "data": {
+                  "Noise Factor": 0.0,
+                  "Randomize": false
+                }
+              }
+            ]
+          },
+          {
+            "class": "Reaction Wheels",
+            "name": "Reaction Wheels",
+            "enabled": true,
+            "data": {
+              "Mass": 9.0
+            }
+          },
+          {
+            "class": "Receiver",
+            "name": "Receiver",
+            "enabled": true,
+            "rotation": [90.0, 0.0, 0.0],
+            "data": {
+              "Antenna Gain": 6.0,
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "Transmitter",
+            "name": "Transmitter",
+            "enabled": true,
+            "rotation": [90.0, 0.0, 0.0],
+            "data": {
+              "Antenna Gain": 6.0,
+              "Bit Rate": 20000.0,
+              "Mass": 1.0
+            },
+            "models": [
+              {
+                "class": "Transmitter Packet Corruption Error Model",
+                "enabled": true,
+                "data": {
+                  "Packet Corruption Fraction": 0.0
+                }
+              }
+            ]
+          },
+          {
+            "class": "Storage",
+            "name": "Storage",
+            "enabled": true,
+            "data": {
+              "Mass": 4.0
+            }
+          },
+          {
+            "class": "Camera",
+            "name": "Wide Field Camera",
+            "enabled": true,
+            "position": [0.0, -0.36, -0.16],
+            "rotation": [90.0, 0.0, 0.0],
+            "data": {
+              "Sample Rate": 10.0,
+              "Mass": 5.0,
+              "Aperture": 20.0,
+              "Min Field Of View": 5.0,
+              "Field Of View": 45.0,
+              "Max Field Of View": 90.0,
+              "Focusing Distance": 100000.0,
+              "Resolution": [1024, 1024]
+            }
+          },
+          {
+            "class": "Charge Coupled Device",
+            "name": "Science CCD",
+            "enabled": true,
+            "position": [0.0, -0.36, 0.08],
+            "rotation": [90.0, 0.0, 180.0],
+            "data": {
+              "Resolution": 64,
+              "Exposure Time": 0.01,
+              "Field Of View": 20.0,
+              "Capture On Tick": false,
+              "Mass": 3.0
+            }
+          },
+          {
+            "class": "GPS Sensor",
+            "name": "GPS Sensor",
+            "enabled": true,
+            "data": {
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "Magnetometer",
+            "name": "Magnetometer",
+            "enabled": true,
+            "data": {
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "Gyroscope",
+            "name": "Gyroscope",
+            "enabled": true,
+            "data": {
+              "Mass": 1.0
+            }
+          },
+          {
+            "class": "EM Sensor",
+            "name": "EM Sensor",
+            "enabled": true,
+            "rotation": [90.0, 0.0, 0.0],
+            "data": {
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "RADAR",
+            "name": "Radar",
+            "enabled": true,
+            "position": [0.0, 0.36, -0.16],
+            "rotation": [-90.0, 0.0, 0.0],
+            "data": {
+              "Field Of View": 20.0,
+              "Power": 2000.0,
+              "Gain": 40.0,
+              "Detection Threshold": 10.0,
+              "Mass": 6.0
+            }
+          },
+          {
+            "class": "Laser Range Finder",
+            "name": "Laser Range Finder",
+            "enabled": true,
+            "position": [0.0, 0.36, 0.0],
+            "rotation": [-90.0, 0.0, 0.0],
+            "data": {
+              "Operating Range": 100000.0,
+              "Range Accuracy Constant": 0.01,
+              "Mass": 1.0
+            }
+          },
+          {
+            "class": "Jammer",
+            "name": "Jammer",
+            "enabled": true,
+            "rotation": [90.0, 0.0, 0.0],
+            "data": {
+              "Power": 25.0,
+              "Antenna Gain": 15.0,
+              "Lookup": "RFPattern.csv",
+              "Mass": 1.5
+            }
+          },
+          {
+            "class": "Fuel Source",
+            "name": "Main Tank",
+            "enabled": true,
+            "data": {
+              "Capacity": 50.0,
+              "Amount": 40.0,
+              "Dry Mass": 8.0,
+              "Maximum Outgoing Flow Rate": 2.0,
+              "Mass": 8.0
+            }
+          },
+          {
+            "class": "Fuel Source",
+            "name": "RCS Tank",
+            "enabled": true,
+            "data": {
+              "Capacity": 10.0,
+              "Amount": 8.0,
+              "Dry Mass": 2.0,
+              "Maximum Outgoing Flow Rate": 0.5,
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "Fuel Valve",
+            "name": "Main Valve",
+            "enabled": true,
+            "data": {
+              "Commanded Percent Open": 1.0,
+              "Max Flow Rate": 2.0,
+              "Mass": 0.5
+            }
+          },
+          {
+            "class": "Fuel Valve",
+            "name": "RCS Valve",
+            "enabled": true,
+            "data": {
+              "Commanded Percent Open": 1.0,
+              "Max Flow Rate": 0.5,
+              "Mass": 0.3
+            }
+          },
+          {
+            "class": "Fuel Valve",
+            "name": "Aux Valve",
+            "enabled": true,
+            "data": {
+              "Commanded Percent Open": 0.0,
+              "Max Flow Rate": 0.5,
+              "Mass": 0.3
+            }
+          },
+          {
+            "class": "Fuel Pump",
+            "name": "Feed Pump",
+            "enabled": true,
+            "data": {
+              "Max Flow Rate": 1.0,
+              "Efficiency": 0.9,
+              "Is Pump Enabled": false,
+              "Mass": 1.5
+            }
+          },
+          {
+            "class": "Cold Gas Thruster",
+            "name": "Thruster +X",
+            "enabled": true,
+            "position": [0.5, 0.0, 0.0],
+            "rotation": [0.0, 90.0, 0.0],
+            "data": {
+              "Mass": 1.0
+            }
+          },
+          {
+            "class": "Cold Gas Thruster",
+            "name": "Thruster +Z",
+            "enabled": true,
+            "position": [0.0, 0.0, 0.5],
+            "rotation": [0.0, 0.0, 0.0],
+            "data": {
+              "Mass": 0.5
+            }
+          },
+          {
+            "class": "Cold Gas Thruster",
+            "name": "Thruster -X",
+            "enabled": true,
+            "position": [-0.5, 0.0, 0.0],
+            "rotation": [0.0, -90.0, 0.0],
+            "data": {
+              "Mass": 0.5
+            }
+          },
+          {
+            "class": "Docking Adapter",
+            "name": "Docking Adapter",
+            "enabled": true,
+            "position": [0.0, 0.36, -0.015],
+            "rotation": [-90.0, 0.0, 0.0],
+            "data": {
+              "Capture Distance": 0.2,
+              "Capture Angle": 25.0,
+              "Separation Force": 25.0,
+              "Separation Duration": 1.0,
+              "Mass": 5.0
+            }
+          }
+        ]
+      },
+      {
+        "id": "SC_DOC_TARGET",
+        "name": "Atlas Docking Target",
+        "orbit": {
+          "planet": "Earth",
+          "values": [7200.0, 0.001, 51.6, 15.0, 0.0, 25.03],
+          "offset": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+        },
+        "physics": {
+          "override_mass": true,
+          "mass": 500.0,
+          "center_of_mass": [0.0, 0.0, 0.0],
+          "inertia_tensor": [
+            [80.0, 0.0, 0.0],
+            [0.0, 80.0, 0.0],
+            [0.0, 0.0, 80.0]
+          ]
+        },
+        "visualization": {
+          "mesh": "/ZendirAssetsSpace/Blueprints/Spacecraft/Landsat8/BP_Z_SC_Landsat8_Chassis",
+          "scale": 0.4,
+          "offset": [0.0, 0.0, 0.0],
+          "reflectivity": 0.9,
+          "hide": false
+        },
+        "components": [
+          {
+            "class": "Docking Adapter",
+            "name": "Docking Port",
+            "enabled": true,
+            "position": [0.0, -0.36, -0.015],
+            "rotation": [90.0, 0.0, 0.0],
+            "data": {
+              "Capture Distance": 0.2,
+              "Capture Angle": 25.0,
+              "Separation Force": 25.0,
+              "Separation Duration": 1.0,
+              "Mass": 5.0
+            }
+          },
+          {
+            "class": "Physical Text",
+            "name": "Target Label",
+            "enabled": true,
+            "position": [0.0, 0.5, 0.0],
+            "rotation": [0.0, 0.0, 0.0],
+            "data": {
+              "Text": "ATLAS",
+              "Color": "#FFD600",
+              "Scale": 2.0,
+              "Mass": 0.1
+            }
+          }
+        ]
+      }
+    ],
+    "collections": [
+      {
+        "id": "Documentation Fleet",
+        "space_assets": ["SC_DOCS"]
+      }
+    ],
+    "neutral": ["SC_DOC_TARGET"]
+  },
+  "objects": {
+    "ground": [
+      {
+        "id": "DOC_SHIP",
+        "type": "vessel",
+        "name": "Documentation Vessel",
+        "planet": "Earth",
+        "latitude": -33.86,
+        "longitude": 151.21,
+        "altitude": 1,
+        "scale": 160,
+        "color": "#FFD600",
+        "data": {
+          "heading": 90.0,
+          "speed": 0.0
+        }
+      },
+      {
+        "id": "DOC_LABEL",
+        "type": "text",
+        "name": "Documentation Target",
+        "planet": "Earth",
+        "latitude": -33.86,
+        "longitude": 151.21,
+        "altitude": 3,
+        "scale": 10000,
+        "color": "#FFD600",
+        "data": {
+          "text": "DOC TARGET"
+        }
+      }
+    ],
+    "space": []
+  },
+  "events": [
+    {
+      "Enabled": true,
+      "Name": "Blue Guidance Noise",
+      "Time": 300.0,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Computer-GuidanceComputerNoiseErrorModel",
+      "Assets": ["SC_DOCS"],
+      "Data": {
+        "Noise Factor": 0.005,
+        "Randomize": true
+      }
+    },
+    {
+      "Enabled": true,
+      "Name": "Storage Corruption Demonstration",
+      "Time": 450.0,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Storage",
+      "Assets": ["SC_DOCS"],
+      "Data": {
+        "Corruption Fraction": 0.05,
+        "Corruption Intensity": 0.1
+      }
+    },
+    {
+      "Enabled": true,
+      "Name": "Reaction Wheel Stuck",
+      "Time": 600.0,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Reaction Wheels",
+      "Assets": ["SC_DOCS"],
+      "Data": {
+        "Stuck Index": 0
+      }
+    },
+    {
+      "Enabled": true,
+      "Name": "GPS Sensor Fault",
+      "Time": 750.0,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "GPS Sensor",
+      "Assets": ["SC_DOCS"],
+      "Data": {
+        "Fault State": 4
+      }
+    },
+    {
+      "Enabled": true,
+      "Name": "Telemetry Cyber Overlay",
+      "Time": 900.0,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Cyber",
+      "Target": "Spacecraft",
+      "Assets": ["SC_DOCS"],
+      "Data": {
+        "APID": 100,
+        "SubType": -1,
+        "Offset Bytes": 24,
+        "Payload": "DOCS-DEMO",
+        "Encoding": "ascii",
+        "Expiry Seconds": 180.0,
+        "Clear On Reset": true
+      }
+    },
+    {
+      "Enabled": true,
+      "Name": "GPS Jamming Demonstration",
+      "Time": 1050.0,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "GPS",
+      "Data": {
+        "Type": "Jamming",
+        "Action": "add",
+        "Jammer Latitude": -33.86,
+        "Jammer Longitude": 151.21,
+        "Jammer Altitude": 0.0,
+        "Effective Radiated Power": 250000.0
+      }
+    },
+    {
+      "Enabled": true,
+      "Name": "GPS Jamming Cleared",
+      "Time": 1200.0,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "GPS",
+      "Data": {
+        "Type": "Jamming",
+        "Action": "remove",
+        "Index": 0
+      }
+    }
+  ],
+  "questions": [
+    {
+      "section": "Getting Oriented",
+      "title": "What is the call sign of the neutral docking target?",
+      "description": "Use the asset list, relative operations tools, or a camera image. Enter the call sign painted on the target.",
+      "type": "text",
+      "answer": {
+        "value": "ATLAS",
+        "reason": "The neutral spacecraft is named Atlas Docking Target and carries the ATLAS label.",
+        "score": 10
+      }
+    },
+    {
+      "section": "Spacecraft Configuration",
+      "title": "What is Pathfinder's initial battery capacity?",
+      "description": "Read the battery component configuration or telemetry and report the configured nominal capacity.",
+      "type": "number",
+      "answer": {
+        "unit": "Wh",
+        "value": 120.0,
+        "tolerance": 1.0,
+        "reason": "Pathfinder's Battery is configured with a nominal capacity of 120 Wh.",
+        "score": 10
+      }
+    },
+    {
+      "section": "Spacecraft Configuration",
+      "title": "Which imager offers the wide configurable field of view?",
+      "description": "Compare the camera units shown on the Camera page.",
+      "type": "select",
+      "answer": {
+        "options": [
+          "Wide Field Camera",
+          "Science CCD",
+          "Radar",
+          "Laser Range Finder"
+        ],
+        "value": 0,
+        "reason": [
+          "Correct.",
+          "The CCD is the science imager, but the Wide Field Camera has the authored 5–90 degree range.",
+          "Radar is a ranging/detection sensor, not the wide optical imager.",
+          "The laser range finder measures distance rather than capturing wide-field imagery."
+        ],
+        "score": 10
+      }
+    },
+    {
+      "section": "Operator Panels",
+      "title": "Which systems can the operator configure from the Commands or Repair pages?",
+      "description": "Select all systems that have operator controls in this scenario. Choosing an incorrect option gives zero points.",
+      "type": "checkbox",
+      "answer": {
+        "options": [
+          "Guidance pointing",
+          "Power bus",
+          "Fuel bus",
+          "Camera",
+          "Weather forecast"
+        ],
+        "value": [0, 1, 2, 3],
+        "reason": [
+          "Guidance, power, fuel, and camera are all operator-configurable; weather forecast is not."
+        ],
+        "score": 20
+      }
+    },
+    {
+      "section": "Fault Recovery",
+      "title": "Which component is deliberately stuck at T+600 seconds?",
+      "description": "Use the Timeline, Logs, and telemetry to identify the scheduled fault.",
+      "type": "select",
+      "answer": {
+        "options": [
+          "Battery",
+          "Reaction Wheels",
+          "Transmitter",
+          "Wide Field Camera"
+        ],
+        "value": 1,
+        "reason": [
+          "The event at T+600 is Reaction Wheel Stuck.",
+          "Correct.",
+          "The transmitter is not the T+600 fault.",
+          "The camera is not the T+600 fault."
+        ],
+        "score": 10
+      }
+    },
+    {
+      "section": "Orbital Operations",
+      "title": "What is Pathfinder's configured semi-major axis?",
+      "description": "Use GPS telemetry or the Map/Plots data to identify the configured orbital semi-major axis.",
+      "type": "number",
+      "answer": {
+        "unit": "km",
+        "value": 7200.0,
+        "tolerance": 25.0,
+        "reason": "Pathfinder is configured with a 7200 km semi-major axis.",
+        "score": 10
+      }
+    }
+  ]
+}
