@@ -1,0 +1,1389 @@
+{
+  "metadata": {
+    "name": "Test Objectives v2 - Full Contact",
+    "description": "FULL CONTACT: every craft always has a ground station in view (20,000 km, 20 deg, seven-station ring), so every action can be sent at any time. Objectives test harness. Five teams fly identical full-capability Microsats, plus a Rogue jammer team. Twelve team objectives and two Rogue objectives cover every objective behaviour (visible, hidden, penalty, repeatable, min/max windows, per-component binding, enum and bool conditions), each tied to an operator action. Questions use standard answers (text ZENDIR, number 42 +/-1, select 2nd, checkbox 1st+3rd) with one out-of-band question per type.",
+    "brief": "---\nscenario: Test Objectives v2\ncontact: full\n---\n\nWelcome to **Test Objectives v2**, a test exercise that exercises *every* objective behaviour and *every* spacecraft command the Space Range supports. Five crews fly identical Microsats; a sixth, the **Rogue** crew, flies a jamming spacecraft against them.\n\n> Objectives score automatically as your spacecraft's state changes. Questions are answered in the **Tasks** section. Neither depends on the other.\n\n## What to expect\n\n- A **60-minute** exercise running at 4\u00d7 speed (about 15 minutes of real time).\n- **Visible**, **hidden** and **penalty** objectives, some of which only open partway through.\n- **Repeatable** objectives that score every time you complete them.\n- Three scripted faults, at roughly 10, 20 and 45 minutes in.\n- A Rogue crew who may jam your link at any time.\n\n## Learning focuses\n\n### Power management\nClose the right switch, keep the battery healthy, and recover a blown fuse before it costs you.\n\n### Commanding\nUse guidance, the camera, the fuel bus, the thruster and component resets. Each one moves the score.\n\n### Reading objectives\nLearn what a countdown, a *Secret* badge and a **Penalty incurred** toast are telling you.\n\n## How to work\n\n- Check spacecraft health **before** you change anything.\n- Read every objective's window: some are *not yet open*, others are *closing*.\n- Sequence your actions. Some commands do nothing until another has run first.\n- Keep an eye on the **Penalties** section. A *Safe* badge can turn *Incurred* fast.\n\n## Mission\n\n1. **Establish contact** and take a baseline reading of power, fuel and storage.\n2. **Power the payload.** The camera's power line starts *switched off*.\n3. **Point and capture.** Sun-point to charge, then image the target on the ground track.\n4. **Work the fuel bus.** Bring the pump online and cycle the valve.\n5. **Burn.** Fire the thruster to spend propellant.\n6. **Recover from faults** as they land, inside the window that rewards it.\n7. **Answer the questions** in **Tasks** before the clock runs out.\n\n---\n\n## Spacecraft\n\nEvery crew flies the same 100 kg Microsat.\n\n| Subsystem | Fit |\n| --- | --- |\n| Power | 2 \u00d7 solar panels (`+X`, `-X`), 20 Wh battery |\n| Camera power | `Camera Switch` \u2192 `Camera Fuse` \u2192 `Camera Power Unit` |\n| Payload | Optical camera, 1024 \u00d7 1024, plus onboard storage |\n| Propulsion | `Fuel Tank` \u2192 `Fuel Pump` \u2192 `Main Valve` \u2192 cold gas `Thruster` |\n| ADCS | Reaction wheels, all guidance pointing modes |\n| Navigation | GPS sensor |\n| Comms | Receiver and transmitter |\n| Docking / RPO | ~~Docking adapter~~ *not fitted* |\n\n### Starting state\n\n- [x] Battery at **60%**\n- [x] Fuel tank at **16 of 20 kg**\n- [ ] Camera Switch **closed** (it starts *open*)\n- [ ] Fuel Pump **enabled** (it starts *disabled*)\n- [ ] Main Valve **open** (it starts at `0%`)\n\n---\n\n## Communications\n\n### Contact: **Full**\n\nYour spacecraft is **always** in view of at least one ground station. Commands go up the moment you send them, and telemetry never goes stale.\n\n| Station | Region |\n| --- | --- |\n| Madrid | Europe |\n| Dubai | Middle East |\n| Singapore | South-East Asia |\n| Auckland | Oceania |\n| Easter Island | South Pacific |\n| Salvador | South America |\n| Miami | North America |\n\n> Contact hands over between stations as you orbit. Watch the **Link Budget** panel to see which one you're keyed through.\n\nEach crew has its own frequency and encryption key, pre-set on your terminal. Jamming aimed at one crew's frequency won't necessarily hit the others.\n\n---\n\n## Rules of engagement\n\n| Crew | Role |\n| --- | --- |\n| Blue \u00b7 Green \u00b7 Yellow \u00b7 Orange \u00b7 Purple | Operate your Microsat, complete objectives, answer questions |\n| **Rogue** | Disrupt the other crews' links with the jammer. You have objectives of your own. |\n\n> **Tip:** Hidden objectives show as *Hidden Objective #N* until you complete them. Penalties are listed separately and **never** add to your possible total, but they **do** come off your score.\n"
+  },
+  "simulation": {
+    "epoch": "2026/04/27 12:00:00",
+    "speed": 4.0,
+    "step_size": 0.1,
+    "integrator": "Euler",
+    "end_time": 3600.0,
+    "telemetry_interval": 10.0,
+    "write_recording_on_stop": true
+  },
+  "universe": {
+    "atmosphere": false,
+    "magnetosphere": false,
+    "gps": true,
+    "cloud_opacity": 0.7,
+    "cloud_contrast": 2.5,
+    "ambient_light": 0.25
+  },
+  "ground_stations": {
+    "locations": [
+      "Madrid",
+      "Dubai",
+      "Singapore",
+      "Auckland",
+      "Easter Island",
+      "Salvador",
+      "Miami"
+    ],
+    "min_elevation": 0.0,
+    "max_range": 0.0,
+    "scale": 100.0
+  },
+  "teams": [
+    {
+      "enabled": true,
+      "id": 1,
+      "password": "BLUE01",
+      "name": "Team Blue",
+      "key": 42,
+      "frequency": 612.0,
+      "collection": "Main",
+      "color": "#0050FF"
+    },
+    {
+      "enabled": true,
+      "id": 2,
+      "password": "GRN002",
+      "name": "Team Green",
+      "key": 87,
+      "frequency": 745.0,
+      "collection": "Main",
+      "color": "#00C040"
+    },
+    {
+      "enabled": true,
+      "id": 3,
+      "password": "YEL003",
+      "name": "Team Yellow",
+      "key": 154,
+      "frequency": 889.0,
+      "collection": "Main",
+      "color": "#FFD000"
+    },
+    {
+      "enabled": true,
+      "id": 4,
+      "password": "ORG004",
+      "name": "Team Orange",
+      "key": 203,
+      "frequency": 534.0,
+      "collection": "Main",
+      "color": "#FF7A00"
+    },
+    {
+      "enabled": true,
+      "id": 5,
+      "password": "PUR005",
+      "name": "Team Purple",
+      "key": 29,
+      "frequency": 823.0,
+      "collection": "Main",
+      "color": "#8A3FFC"
+    },
+    {
+      "enabled": true,
+      "id": 6,
+      "password": "RGE666",
+      "name": "Rogue",
+      "key": 1,
+      "frequency": 500.0,
+      "collection": "Rogue",
+      "color": "#FF0000"
+    }
+  ],
+  "assets": {
+    "space": [
+      {
+        "id": "SC_001",
+        "name": "Microsat",
+        "orbit": {
+          "planet": "Earth",
+          "values": [
+            20000.0,
+            0.001,
+            20.0,
+            315.0,
+            0.0,
+            30.0
+          ],
+          "offset": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0
+          ]
+        },
+        "physics": {
+          "override_mass": true,
+          "mass": 100.0,
+          "center_of_mass": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "inertia_tensor": [
+            [
+              10.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              10.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              10.0
+            ]
+          ],
+          "attitude": [
+            53.0,
+            -48.0,
+            0.0
+          ],
+          "attitude_rate": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "visualization": {
+          "mesh": "/ZendirAssetsSpace/Blueprints/Spacecraft/ZenSat/BP_Z_SC_ZenSat_Chassis",
+          "scale": 1.0,
+          "offset": [
+            0.0,
+            0.0,
+            0.12
+          ],
+          "reflectivity": 0.5,
+          "hide": false
+        },
+        "controller": {
+          "safe_fraction": 0.1,
+          "capture_tax": 0.001,
+          "downlink_tax": 0.01,
+          "ping_interval": 10.0,
+          "reset_interval": 60.0,
+          "jamming_multiplier": 100.0,
+          "enable_rpo_software": false
+        },
+        "power": {
+          "monitor": true,
+          "bus": [
+            {
+              "source_component": "Solar Panel +X",
+              "source_terminal": "out",
+              "target_component": "Battery",
+              "target_terminal": "out"
+            },
+            {
+              "source_component": "Solar Panel -X",
+              "source_terminal": "out",
+              "target_component": "Battery",
+              "target_terminal": "out"
+            },
+            {
+              "source_component": "Battery",
+              "source_terminal": "out",
+              "target_component": "Camera Switch",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Camera Switch",
+              "source_terminal": "out",
+              "target_component": "Camera Fuse",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Camera Fuse",
+              "source_terminal": "out",
+              "target_component": "Camera Power Unit",
+              "target_terminal": "in"
+            }
+          ]
+        },
+        "fuel": {
+          "bus": [
+            {
+              "source_component": "Fuel Tank",
+              "source_terminal": "out",
+              "target_component": "Fuel Pump",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Fuel Pump",
+              "source_terminal": "out",
+              "target_component": "Main Valve",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Main Valve",
+              "source_terminal": "out",
+              "target_component": "Thruster",
+              "target_terminal": "in"
+            }
+          ]
+        },
+        "components": [
+          {
+            "class": "Solar Panel",
+            "name": "Solar Panel +X",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.8,
+              0.276313,
+              -0.2
+            ],
+            "rotation": [
+              35.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1.0,
+            "data": {
+              "Area": 0.3,
+              "Efficiency": 0.4,
+              "Mass": 10.0
+            }
+          },
+          {
+            "class": "Solar Panel",
+            "name": "Solar Panel -X",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              -0.8,
+              0.276313,
+              -0.2
+            ],
+            "rotation": [
+              35.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1.0,
+            "data": {
+              "Area": 0.3,
+              "Efficiency": 0.4,
+              "Mass": 10.0
+            }
+          },
+          {
+            "class": "Reaction Wheels",
+            "name": "Reaction Wheels",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.2
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1.0,
+            "data": {
+              "Mass": 9.0
+            }
+          },
+          {
+            "class": "Computer",
+            "name": "Computer",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.2
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1.0,
+            "data": {
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "Battery",
+            "name": "Battery",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.2
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1.0,
+            "data": {
+              "Nominal Capacity": 20.0,
+              "Charge Fraction": 0.6,
+              "Mass": 5.0
+            }
+          },
+          {
+            "class": "Optical Camera",
+            "name": "Camera",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              -0.36,
+              -0.16
+            ],
+            "rotation": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1.0,
+            "data": {
+              "Mass": 3.0,
+              "Aperture": 30.0,
+              "Resolution": [
+                1024,
+                1024
+              ],
+              "Min Field Of View": 1.0,
+              "Field Of View": 10.0,
+              "Max Field Of View": 15.0,
+              "Focusing Distance": 100.0
+            }
+          },
+          {
+            "class": "Storage",
+            "name": "Storage",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              -0.2
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1.0,
+            "data": {
+              "Mass": 4.0
+            }
+          },
+          {
+            "class": "GPS Sensor",
+            "name": "GPS Sensor",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.2
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1.0,
+            "data": {
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "Receiver",
+            "name": "Receiver",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              -0.36,
+              -0.16
+            ],
+            "rotation": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1.0,
+            "data": {
+              "Antenna Gain": 3.0,
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "Transmitter",
+            "name": "Transmitter",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              -0.36,
+              -0.16
+            ],
+            "rotation": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1.0,
+            "data": {
+              "Mass": 1.0
+            }
+          },
+          {
+            "class": "Power Switch",
+            "name": "Camera Switch",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1.0,
+            "data": {
+              "Is Open": true,
+              "Resistance": 0.1,
+              "Mass": 0.5
+            }
+          },
+          {
+            "class": "Power Fuse",
+            "name": "Camera Fuse",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1.0,
+            "data": {
+              "Current Threshold": 1.0,
+              "Threshold Duration": 0.0,
+              "Reset Duration": 0.0,
+              "Resistance": 0.1,
+              "Mass": 0.3
+            }
+          },
+          {
+            "class": "Power Sink",
+            "name": "Camera Power Unit",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1.0,
+            "data": {
+              "Is Active": true,
+              "Nominal Voltage Drop": 12.0,
+              "Nominal Power": 8.0,
+              "Mass": 0.5
+            },
+            "models": [
+              {
+                "class": "Short To Ground Error Model",
+                "enabled": true,
+                "data": {
+                  "Short Resistance": 0,
+                  "Trigger Mean": 600.0,
+                  "Trigger Std": 0.0
+                }
+              }
+            ]
+          },
+          {
+            "class": "Fuel Source",
+            "name": "Fuel Tank",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.15
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1.0,
+            "data": {
+              "Capacity": 20.0,
+              "Amount": 16.0,
+              "Dry Mass": 5.0,
+              "Maximum Outgoing Flow Rate": 2.0,
+              "Desired Ingoing Flow Rate": 0.0
+            }
+          },
+          {
+            "class": "Fuel Pump",
+            "name": "Fuel Pump",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.1
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1.0,
+            "data": {
+              "Max Flow Rate": 0.2,
+              "Efficiency": 0.8,
+              "Max Speed": 0.5,
+              "Is Pump Enabled": false,
+              "Allow Flow When Disabled": false,
+              "Mass": 1.5
+            }
+          },
+          {
+            "class": "Fuel Valve",
+            "name": "Main Valve",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1.0,
+            "data": {
+              "Commanded Percent Open": 0.0,
+              "Max Flow Rate": 0.2,
+              "Mass": 0.4
+            }
+          },
+          {
+            "class": "Cold Gas Thruster",
+            "name": "Thruster",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              -0.3
+            ],
+            "rotation": [
+              180.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1.0,
+            "data": {
+              "Mass": 1.0
+            }
+          }
+        ]
+      },
+      {
+        "id": "SC_ROGUE",
+        "name": "Recon",
+        "orbit": {
+          "planet": "Earth",
+          "values": [
+            20000.0,
+            0.001,
+            20.0,
+            315.0,
+            0.0,
+            31.0
+          ],
+          "offset": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "physics": {
+          "override_mass": true,
+          "mass": 150.0,
+          "center_of_mass": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "inertia_tensor": [
+            [
+              20.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              20.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              20.0
+            ]
+          ]
+        },
+        "visualization": {
+          "mesh": "/ZendirAssetsSpace/Blueprints/Spacecraft/ZenSat/BP_Z_SC_ZenSat_Chassis",
+          "scale": 1.0,
+          "offset": [
+            0.0,
+            0.0,
+            0.12
+          ],
+          "hide": false
+        },
+        "controller": {
+          "safe_fraction": 0.1,
+          "capture_tax": 0.001,
+          "downlink_tax": 0.005,
+          "ping_interval": 10.0,
+          "reset_interval": 60.0,
+          "jamming_multiplier": 100.0,
+          "enable_rpo_software": false
+        },
+        "power": {
+          "bus": []
+        },
+        "components": [
+          {
+            "class": "Computer",
+            "name": "Computer",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1.0,
+            "data": {
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "External Force Torque",
+            "name": "Reaction Wheels",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1.0,
+            "data": {
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "Receiver",
+            "name": "Receiver",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              90.0,
+              90.0,
+              0.0
+            ],
+            "scale": 1.0,
+            "data": {
+              "Antenna Gain": 500.0,
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "Transmitter",
+            "name": "Transmitter",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              90.0,
+              90.0,
+              0.0
+            ],
+            "scale": 1.0,
+            "data": {
+              "Mass": 1.0
+            }
+          },
+          {
+            "class": "Jammer",
+            "name": "Jammer",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              90.0,
+              90.0,
+              0.0
+            ],
+            "scale": 1.0,
+            "data": {
+              "Power": 100.0,
+              "Antenna Gain": 15.0,
+              "Lookup": "RFPattern.csv"
+            }
+          }
+        ]
+      }
+    ],
+    "collections": [
+      {
+        "id": "Main",
+        "space_assets": [
+          "SC_001"
+        ]
+      },
+      {
+        "id": "Rogue",
+        "space_assets": [
+          "SC_ROGUE"
+        ]
+      }
+    ],
+    "neutral": []
+  },
+  "docking": [],
+  "objects": {
+    "ground": [
+      {
+        "id": "CAL_TARGET",
+        "type": "text",
+        "name": "Calibration Target",
+        "planet": "Earth",
+        "latitude": 14.0,
+        "longitude": -40.5,
+        "altitude": 0,
+        "scale": 20000,
+        "data": {
+          "text": "ZENDIR",
+          "color": "#FFFFFF"
+        }
+      }
+    ],
+    "space": []
+  },
+  "events": [
+    {
+      "Enabled": true,
+      "Name": "GPS Fault",
+      "Time": 1200.0,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "GPS Sensor",
+      "Assets": [
+        "SC_001"
+      ],
+      "Data": {
+        "Fault State": 4
+      }
+    },
+    {
+      "Enabled": true,
+      "Name": "Battery Power Spikes",
+      "Time": 2700.0,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Battery-IntermittentConnectionErrorModel",
+      "Assets": [
+        "SC_001"
+      ],
+      "Data": {
+        "Intermittent Mean": 1,
+        "Intermittent Std": 2
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "F79F7DB2F92E4F68BA2DF12F6D9ABA49",
+      "enabled": true,
+      "name": "Camera Powered",
+      "description": "Close the Camera Switch on the power bus. [visible, immediate, no window]",
+      "type": "Spacecraft",
+      "assets": [
+        "SC_001"
+      ],
+      "target": "Power Switch",
+      "target name": "Camera Switch",
+      "variable": "IsOpen",
+      "operation": "==",
+      "value": "false",
+      "award": {
+        "points": 10.0,
+        "repeatable": false
+      },
+      "hidden": false
+    },
+    {
+      "id": "87584CE360B341B4A2467222D34EDDE7",
+      "enabled": true,
+      "name": "Sun Pointing",
+      "description": "Point the spacecraft at the Sun. [enum condition]",
+      "type": "Spacecraft",
+      "assets": [
+        "SC_001"
+      ],
+      "target": "Computer",
+      "target name": "",
+      "variable": "PointingMode",
+      "operation": "==",
+      "value": "1",
+      "award": {
+        "points": 10.0,
+        "repeatable": false
+      },
+      "hidden": false
+    },
+    {
+      "id": "BB0378FBEC64403EB931F847DB92DE1F",
+      "enabled": true,
+      "name": "First Image",
+      "description": "Capture an image into storage between T+05:00 and T+25:00. [min + max window, countdown colours]",
+      "type": "Spacecraft",
+      "assets": [
+        "SC_001"
+      ],
+      "target": "Storage",
+      "target name": "",
+      "variable": "Allocated",
+      "operation": ">",
+      "value": "0",
+      "min_time": 300.0,
+      "max_time": 1500.0,
+      "award": {
+        "points": 15.0,
+        "repeatable": false
+      },
+      "hidden": false
+    },
+    {
+      "id": "06C2D72A19A24B178201086DB1CE6CDC",
+      "enabled": true,
+      "name": "Valve Cycled",
+      "description": "Open the Main Valve past 50%. Scores every time. [repeatable]",
+      "type": "Spacecraft",
+      "assets": [
+        "SC_001"
+      ],
+      "target": "Fuel Valve",
+      "target name": "",
+      "variable": "PercentOpen",
+      "operation": ">",
+      "value": "50",
+      "award": {
+        "points": 2.0,
+        "repeatable": true
+      },
+      "hidden": false
+    },
+    {
+      "id": "09181FA7914C4B39BA37695B0BE21ECC",
+      "enabled": true,
+      "name": "Pump Online",
+      "description": "Enable the Fuel Pump. [hidden, revealed on completion]",
+      "type": "Spacecraft",
+      "assets": [
+        "SC_001"
+      ],
+      "target": "Fuel Pump",
+      "target name": "",
+      "variable": "IsPumpEnabled",
+      "operation": "==",
+      "value": "true",
+      "award": {
+        "points": 15.0,
+        "repeatable": false
+      },
+      "hidden": true
+    },
+    {
+      "id": "C98A6F2782FC4831B3DAA16FBFB1EF7D",
+      "enabled": true,
+      "name": "Burn Complete",
+      "description": "Burn at least 1 kg of propellant before T+40:00. [hidden + deadline; fuel proxy for thrust]",
+      "type": "Spacecraft",
+      "assets": [
+        "SC_001"
+      ],
+      "target": "Fuel Source",
+      "target name": "",
+      "variable": "Amount",
+      "operation": "<",
+      "value": "15",
+      "max_time": 2400.0,
+      "award": {
+        "points": 15.0,
+        "repeatable": false
+      },
+      "hidden": true
+    },
+    {
+      "id": "41A44641F5104F9AA8E4BEB2ED118B02",
+      "enabled": true,
+      "name": "Battery Recovered",
+      "description": "Charge the battery above 90% after T+10:00. [opens later]",
+      "type": "Spacecraft",
+      "assets": [
+        "SC_001"
+      ],
+      "target": "Battery",
+      "target name": "",
+      "variable": "ChargeFraction",
+      "operation": ">",
+      "value": "0.9",
+      "min_time": 600.0,
+      "award": {
+        "points": 25.0,
+        "repeatable": false
+      },
+      "hidden": false
+    },
+    {
+      "id": "503A9D4751E84EC499724EC4F342C317",
+      "enabled": true,
+      "name": "Twin Panels",
+      "description": "Each solar panel producing more than 0.1 W. [two components, scores per panel]",
+      "type": "Spacecraft",
+      "assets": [
+        "SC_001"
+      ],
+      "target": "Solar Panel",
+      "target name": "",
+      "variable": "NetPower",
+      "operation": ">",
+      "value": "0.1",
+      "award": {
+        "points": 5.0,
+        "repeatable": false
+      },
+      "hidden": false
+    },
+    {
+      "id": "0B158CB37A884C12B180CF220D2DA6F3",
+      "enabled": true,
+      "name": "Fuse Restored",
+      "description": "Reset the Camera Fuse between T+12:00 and T+20:00. [fault recovery window]",
+      "type": "Spacecraft",
+      "assets": [
+        "SC_001"
+      ],
+      "target": "Power Fuse",
+      "target name": "Camera Fuse",
+      "variable": "IsFuseBlown",
+      "operation": "==",
+      "value": "false",
+      "min_time": 720.0,
+      "max_time": 1200.0,
+      "award": {
+        "points": 20.0,
+        "repeatable": false
+      },
+      "hidden": false
+    },
+    {
+      "id": "F7F3EFDDD9A64E02B09BA3B08359CB3D",
+      "enabled": true,
+      "name": "Battery Low",
+      "description": "Avoid letting the battery fall below 50%. [penalty]",
+      "type": "Spacecraft",
+      "assets": [
+        "SC_001"
+      ],
+      "target": "Battery",
+      "target name": "",
+      "variable": "ChargeFraction",
+      "operation": "<",
+      "value": "0.5",
+      "award": {
+        "points": -20.0,
+        "repeatable": false
+      },
+      "hidden": false
+    },
+    {
+      "id": "87ECE200F16745A496E5CB084161E579",
+      "enabled": true,
+      "name": "Safe Mode",
+      "description": "Avoid the computer dropping into Safe mode. [penalty, enum]",
+      "type": "Spacecraft",
+      "assets": [
+        "SC_001"
+      ],
+      "target": "Computer",
+      "target name": "",
+      "variable": "CurrentState",
+      "operation": "==",
+      "value": "2",
+      "award": {
+        "points": -15.0,
+        "repeatable": false
+      },
+      "hidden": false
+    },
+    {
+      "id": "02D92ABF95F34A239D8831DF120C0BB3",
+      "enabled": true,
+      "name": "Fuse Left Blown",
+      "description": "Avoid leaving the Camera Fuse blown after T+25:00. [late penalty]",
+      "type": "Spacecraft",
+      "assets": [
+        "SC_001"
+      ],
+      "target": "Power Fuse",
+      "target name": "Camera Fuse",
+      "variable": "IsFuseBlown",
+      "operation": "==",
+      "value": "true",
+      "min_time": 1500.0,
+      "award": {
+        "points": -10.0,
+        "repeatable": false
+      },
+      "hidden": false
+    },
+    {
+      "id": "1E36E59AA22A44AA8E7B953C8FDC3E3F",
+      "enabled": true,
+      "name": "Jam On",
+      "description": "Activate the jammer. Scores every time. [Rogue only, repeatable]",
+      "type": "Spacecraft",
+      "assets": [
+        "SC_ROGUE"
+      ],
+      "target": "Jammer",
+      "target name": "",
+      "variable": "IsJamming",
+      "operation": "==",
+      "value": "true",
+      "award": {
+        "points": 5.0,
+        "repeatable": true
+      },
+      "hidden": false
+    },
+    {
+      "id": "63E38652803F4C549DB816837834FAF3",
+      "enabled": true,
+      "name": "Late Jam",
+      "description": "Jam after T+45:00. [Rogue only, hidden, opens later]",
+      "type": "Spacecraft",
+      "assets": [
+        "SC_ROGUE"
+      ],
+      "target": "Jammer",
+      "target name": "",
+      "variable": "IsJamming",
+      "operation": "==",
+      "value": "true",
+      "min_time": 2700.0,
+      "award": {
+        "points": 20.0,
+        "repeatable": false
+      },
+      "hidden": true
+    }
+  ],
+  "questions": [
+    {
+      "section": "Power",
+      "title": "What is the battery's nominal capacity?",
+      "description": "Report the Battery's Nominal Capacity in Wh.",
+      "type": "number",
+      "answer": {
+        "unit": "Wh",
+        "value": 42.0,
+        "tolerance": 1.0,
+        "reason": "Standard answer: 42 +/- 1.",
+        "score": 5
+      }
+    },
+    {
+      "section": "Power",
+      "title": "Which switch gates power to the camera?",
+      "description": "Pick the power-bus component that must close before the camera can be powered.",
+      "type": "select",
+      "answer": {
+        "options": [
+          "Solar Panel +X",
+          "Camera Switch",
+          "Camera Fuse",
+          "Fuel Pump"
+        ],
+        "value": 1,
+        "reason": "Standard answer: 2nd option.",
+        "score": 5
+      }
+    },
+    {
+      "section": "Power",
+      "title": "Which components protect or control the camera power line?",
+      "description": "Select every component that sits in the camera's power path.",
+      "type": "checkbox",
+      "answer": {
+        "options": [
+          "Camera Switch",
+          "Reaction Wheels",
+          "Camera Fuse",
+          "GPS Sensor"
+        ],
+        "value": [
+          0,
+          2
+        ],
+        "reason": "Standard answer: 1st and 3rd options.",
+        "score": 5
+      }
+    },
+    {
+      "section": "Comms",
+      "title": "What is the callsign of this exercise's ground segment?",
+      "description": "Enter the callsign in capitals.",
+      "type": "text",
+      "answer": {
+        "value": "ZENDIR",
+        "reason": "Standard answer.",
+        "score": 5
+      }
+    },
+    {
+      "section": "Comms",
+      "title": "What is the downlink margin in dB at closest approach?",
+      "description": "Read the link budget at the best pass and round to the nearest dB.",
+      "type": "number",
+      "answer": {
+        "unit": "dB",
+        "value": 42.0,
+        "tolerance": 1.0,
+        "reason": "Standard answer: 42 +/- 1.",
+        "score": 5
+      }
+    },
+    {
+      "section": "Comms",
+      "title": "Which ground station is furthest south?",
+      "description": "Choose from the configured stations.",
+      "type": "select",
+      "answer": {
+        "options": [
+          "Madrid",
+          "Auckland",
+          "Dubai",
+          "Lisbon"
+        ],
+        "value": 1,
+        "reason": "Standard answer: 2nd option.",
+        "score": 5
+      }
+    },
+    {
+      "section": "Payload",
+      "title": "What word is printed on the payload's calibration target?",
+      "description": "Capture an image and read the word, in capitals.",
+      "type": "text",
+      "answer": {
+        "value": "ZENDIR",
+        "reason": "Standard answer.",
+        "score": 5
+      }
+    },
+    {
+      "section": "Payload",
+      "title": "Which actions are needed before the first image?",
+      "description": "Select every action required before a capture succeeds.",
+      "type": "checkbox",
+      "answer": {
+        "options": [
+          "Close the Camera Switch",
+          "Open the Main Valve",
+          "Send a capture command",
+          "Fire the thruster"
+        ],
+        "value": [
+          0,
+          2
+        ],
+        "reason": "Standard answer: 1st and 3rd options.",
+        "score": 5
+      }
+    },
+    {
+      "section": "Payload",
+      "title": "OOB: How many minutes after start does the First Image window open?",
+      "description": "Out-of-band check: this answer is NOT 42.",
+      "type": "number",
+      "answer": {
+        "unit": "min",
+        "value": 5.0,
+        "tolerance": 0.0,
+        "reason": "OOB. The First Image objective opens at T+05:00.",
+        "score": 5
+      }
+    },
+    {
+      "section": "Situational Awareness",
+      "title": "OOB: Which team flies the jammer?",
+      "description": "Out-of-band check: this answer is NOT ZENDIR.",
+      "type": "text",
+      "answer": {
+        "value": "ROGUE",
+        "reason": "OOB. The Rogue team flies the Recon jammer sat.",
+        "score": 5
+      }
+    },
+    {
+      "section": "Situational Awareness",
+      "title": "OOB: Which fault is scripted for T+20:00?",
+      "description": "Out-of-band check: this answer is NOT the 2nd option.",
+      "type": "select",
+      "answer": {
+        "options": [
+          "Camera short",
+          "Battery spikes",
+          "Storage corruption",
+          "GPS fault"
+        ],
+        "value": 3,
+        "reason": "OOB. The GPS Sensor faults at T+20:00.",
+        "score": 5
+      }
+    },
+    {
+      "section": "Situational Awareness",
+      "title": "OOB: Which objectives are penalties?",
+      "description": "Out-of-band check: this answer is NOT 1st + 3rd.",
+      "type": "checkbox",
+      "answer": {
+        "options": [
+          "Camera Powered",
+          "Battery Low",
+          "Pump Online",
+          "Safe Mode"
+        ],
+        "value": [
+          1,
+          3
+        ],
+        "reason": "OOB. Battery Low and Safe Mode carry negative points.",
+        "score": 5
+      }
+    },
+    {
+      "section": "Rogue Only",
+      "title": "What is the Rogue passphrase?",
+      "description": "Rogue team: enter the passphrase in capitals.",
+      "type": "text",
+      "answer": {
+        "value": "ZENDIR",
+        "reason": "Standard answer.",
+        "score": 5
+      }
+    },
+    {
+      "section": "Rogue Only",
+      "title": "What is your jammer's target channel number?",
+      "description": "Rogue team: enter the channel number.",
+      "type": "number",
+      "answer": {
+        "unit": "",
+        "value": 42.0,
+        "tolerance": 1.0,
+        "reason": "Standard answer: 42 +/- 1.",
+        "score": 5
+      }
+    },
+    {
+      "section": "Rogue Only",
+      "title": "Which command starts the jammer?",
+      "description": "Rogue team: pick the operator command.",
+      "type": "select",
+      "answer": {
+        "options": [
+          "guidance",
+          "jammer",
+          "capture",
+          "thrust"
+        ],
+        "value": 1,
+        "reason": "Standard answer: 2nd option.",
+        "score": 5
+      }
+    }
+  ]
+}

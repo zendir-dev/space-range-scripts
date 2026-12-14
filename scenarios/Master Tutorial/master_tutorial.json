@@ -1,0 +1,1689 @@
+{
+  "metadata": {
+    "name": "Master Tutorial",
+    "description": "Fifteen-minute operator warm-up on one fully equipped spacecraft. Every catalogue fault is configured and switched off. Enable events and objectives by [Section] to match the next exercise. Do not arm every section at once.",
+    "brief": "# Master Tutorial\n\n**Length:** 15 minutes of wall-clock time (simulation runs at 3\u00d7).\n**Spacecraft:** Trainer, one per team. Atlas is a shared docking target already nearby.\n**Ground mark:** RANGE DRILL, off Sydney.\n\nThis pass is practice. Work the six steps below until the two goals on Tasks complete. Everything else on the console is listed so you know where it lives before a scored exercise.\n\n## What to expect\n\nYou will join, read the link, point a solar panel at the Sun, take an optical image and a CCD image, and downlink them. The battery starts at 40%, so the charge goal cannot complete until the panels are actually making power. No fault is armed unless your facilitator turns a section on. If an extra goal appears, its name starts with the section, and the matching steps are under \"If a section is turned on\".\n\n## Learning focuses\n\n### Find the controls\n\nMap, Telemetry, Control, Images, Messages, Repair, and Tasks. The panels stay visible. This pass tells you which one does the job.\n\n### Fly the bus\n\nPoint Solar Panel +X at the Sun, confirm the battery climbs, and put the frequency back if a retune fails.\n\n### Get a product off the spacecraft\n\nCapture with Wide Field Camera and with Science CCD, then downlink while a station is in view. Review the picture and the ping.\n\n## How to work\n\nDo these six steps in order. Tasks checks that you did them.\n\n1. **Join and look.** On the Map, find Trainer and the ground mark RANGE DRILL. Open Telemetry and read the battery capacity and your frequency.\n2. **Retune, then restore.** Wait until a ground station is in view (Map, or the link budget in Telemetry). Open **Telemetry \u2192 Telemetry Controls**, set the frequency to **630 MHz**, and apply. Messages should show a ping on the new frequency. Then set the frequency back to **612 MHz**. If the ping never comes, put the previous frequency back and wait for a better pass. The uplink is refused when nothing is in view.\n3. **Charge.** **Control \u2192 Guidance.** Target **Solar Panel +X**, mode **Sun**, Apply Guidance. In Telemetry, Solar Panel +X should make more power than Solar Panel -X. Stay on the Sun until the battery passes half.\n4. **Two pictures.** **Control \u2192 Guidance**, target **Wide Field Camera**, mode **Location**, and aim at the RANGE DRILL mark (about 34\u00b0S, 151\u00b0E). **Control \u2192 Camera**, unit **Wide Field Camera**, Capture Image. Switch the unit to **Science CCD**, set an exposure, and capture again.\n5. **Downlink and review.** When a station is in view, **Control \u2192 Downlink**. Open **Images** for the frames and **Messages** for the ping. That is transmission review: the picture is not on the ground until the downlink lands.\n6. **Stop or go deeper.** If both goals are done, you have used the controls a scored exercise assumes. Stay on the console until the clock ends and click through any panel you have not opened. If your facilitator armed a section, do that section below before you finish.\n\n## Where each control lives\n\n| You need to\u2026 | Do this |\n| --- | --- |\n| Change frequency, key, or bandwidth | Telemetry \u2192 Telemetry Controls, during a pass |\n| Point at the Sun, nadir, a location, a station, or another craft | Control \u2192 Guidance, then Apply Guidance |\n| Take an optical image | Camera unit **Wide Field Camera**, then Capture Image |\n| Take a CCD image | Camera unit **Science CCD**. Set exposure, then capture |\n| Review what you took and what you received | Images, and Messages |\n| Send stored data to the ground | Control \u2192 Downlink, in view of a station, transmitter powered |\n| Open or close a power switch, or reset a fuse | Control \u2192 Power |\n| Fire a thruster | Fuel: Main Valve open and Feed Pump on. Then Control \u2192 Thruster, **Thruster +X**, a few seconds |\n| Approach and dock with Atlas | Control \u2192 Rendezvous, then Control \u2192 Dock |\n| Jam | Point the jammer first, then Control \u2192 Jammer. It drains the battery |\n| Clear a sensor, wheel, or computer fault | Repair \u2192 Reset Component, on that component |\n| Read a tampered ping | Messages, APID 100. Reset Computer clears a drill overlay marked DRILL |\n| Run a command later | Schedule |\n\n## If a section is turned on\n\nYour facilitator arms a section by enabling the events and goals whose names start with that tag. Only do the section you were given. Leave the others.\n\n- **[Link]** The transmitter bit rate drops, then packet corruption starts. Read the link budget. **Repair \u2192 Reset** on the Transmitter. A later event can restore the bit rate and clear the corruption if your facilitator armed those too.\n- **[Power]** Solar Panel -X degrades, the battery leaks or spikes, or the camera load shorts. Find the bad component in Telemetry and Power, and reset it.\n- **[Storage]** Stored data corrupts, or the disk is filled. Downlink what you can, then reset Storage.\n- **[Pointing]** Guidance gets noisy. You can still command a mode. Reset the Computer if you cannot hold a point.\n- **[Sensors]** GPS, the magnetometer, the EM sensor, or the gyro is faulted. Repair \u2192 Reset on that sensor. Compare the GPS fix with the Map.\n- **[Wheels]** One reaction wheel sticks, and a later event can free it. While it is stuck, commanding a new pointing mode is slow or fails. Reset Reaction Wheels.\n- **[Thrusters]** Thruster +X fires on its own for a short burn, or Thruster -X accepts commands and produces nothing. Watch the fuel and the unexpected acceleration.\n- **[Fuel]** The aux valve starts to leak. Close it from the fuel controls.\n- **[Docking]** Trainer is commanded to line its docking adapter up with Atlas and start an approach. You can also fly it yourself: Rendezvous, then Dock. Atlas wears the label ATLAS.\n- **[GPS]** A spoof region or a jammer comes on, and a later event can clear it. The GPS fix will disagree with the Map. Say so; do not \"correct\" the orbit to match the spoof.\n- **[Cyber]** Pings on APID 100 gain an extra string, `DRILL`. Find it in Messages. Reset Computer to clear the overlay that allows reset.\n\n## For the facilitator\n\nHost the session with a unique game name, `BASICS` plus the event, on the public broker. Two sessions on the same name share a topic. Team **584216**, password **M4TR01**, frequency **612 MHz**.\n\nThe six steps and the two goals under `[Core]` are the 15-minute pass. Every other event is fully configured and **disabled**. In Studio, enable a section by turning on the events and objectives whose names start with the same `[Tag]`. Enable a fault and its recovery together only when you want the fault to clear itself. Enable one optional section for a warm-up. Enabling all of them at once stacks faults the crew cannot sort in 15 minutes.\n\n| Next exercise | Arm these tags |\n| --- | --- |\n| Any first session | `[Core]` only |\n| Cyber Defender, or an ethically hacking module with faults | `[Link]` `[Power]` `[Wheels]` `[Sensors]` `[GPS]` `[Cyber]` |\n| Orbital Intel | `[Power]` |\n| Meridian Sentinel | `[Link]` |\n| Lunar Logistics | `[Thrusters]` `[Fuel]` `[Docking]` `[Power]` |\n| A docking or thruster demonstration | `[Thrusters]` `[Docking]` |\n\nGoals that are disabled are hidden from the crew. Questions cannot be hidden, so the question list is only the 15-minute pass.\n"
+  },
+  "simulation": {
+    "epoch": "2026/08/19 01:00:00",
+    "speed": 3.0,
+    "step_size": 0.1,
+    "integrator": "Euler",
+    "end_time": 2700.0
+  },
+  "universe": {
+    "atmosphere": false,
+    "magnetosphere": true,
+    "gps": true,
+    "cloud_opacity": 0.35,
+    "cloud_contrast": 2.5,
+    "ambient_light": 0.25
+  },
+  "ground_stations": {
+    "locations": [
+      "Canberra",
+      "Singapore",
+      "Dubai",
+      "Paris",
+      "Miami",
+      "Easter Island"
+    ],
+    "min_elevation": 0,
+    "max_range": 0,
+    "scale": 100
+  },
+  "teams": [
+    {
+      "enabled": true,
+      "id": 584216,
+      "password": "M4TR01",
+      "name": "Tutorial Crew",
+      "key": 42,
+      "frequency": 612,
+      "collection": "Master Tutorial",
+      "color": "#0050FF"
+    }
+  ],
+  "assets": {
+    "space": [
+      {
+        "id": "SC_TRAINER",
+        "name": "Trainer",
+        "orbit": {
+          "planet": "Earth",
+          "values": [
+            7200.0,
+            0.001,
+            51.6,
+            15.0,
+            0.0,
+            25.0
+          ],
+          "offset": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.001
+          ]
+        },
+        "physics": {
+          "override_mass": true,
+          "mass": 280.0,
+          "center_of_mass": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "inertia_tensor": [
+            [
+              30.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              30.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              30.0
+            ]
+          ],
+          "attitude": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "attitude_rate": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "visualization": {
+          "mesh": "/ZendirAssetsSpace/Blueprints/Spacecraft/ZenSat/BP_Z_SC_ZenSat_Chassis",
+          "scale": 1.0,
+          "offset": [
+            0.0,
+            0.0,
+            0.12
+          ],
+          "reflectivity": 0.7,
+          "hide": false
+        },
+        "controller": {
+          "safe_fraction": 0.05,
+          "capture_tax": 0.0005,
+          "downlink_tax": 0.001,
+          "ping_interval": 3.0,
+          "reset_interval": 20.0,
+          "jamming_multiplier": 10.0,
+          "enable_rpo_software": true,
+          "enable_intercept": true,
+          "pid_k": 15.0,
+          "pid_p": 20.0,
+          "pid_ki": -1.0,
+          "pid_limit": -20.0
+        },
+        "power": {
+          "monitor": true,
+          "bus": [
+            {
+              "source_component": "Solar Panel +X",
+              "source_terminal": "out",
+              "target_component": "Battery",
+              "target_terminal": "out"
+            },
+            {
+              "source_component": "Solar Panel -X",
+              "source_terminal": "out",
+              "target_component": "Battery",
+              "target_terminal": "out"
+            },
+            {
+              "source_component": "Battery",
+              "source_terminal": "out",
+              "target_component": "Main Bus Switch",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Main Bus Switch",
+              "source_terminal": "out",
+              "target_component": "Main Bus Fuse",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Main Bus Fuse",
+              "source_terminal": "out",
+              "target_component": "Payload Diode",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Payload Diode",
+              "source_terminal": "out",
+              "target_component": "Payload Limiter",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Payload Limiter",
+              "source_terminal": "out",
+              "target_component": "Payload Regulator",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Payload Regulator",
+              "source_terminal": "out",
+              "target_component": "Camera Switch",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Camera Switch",
+              "source_terminal": "out",
+              "target_component": "Camera Load",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Camera Switch",
+              "source_terminal": "out",
+              "target_component": "Wide Field Camera",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Main Bus Fuse",
+              "source_terminal": "out",
+              "target_component": "Radio Switch",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Radio Switch",
+              "source_terminal": "out",
+              "target_component": "Transmitter",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Radio Switch",
+              "source_terminal": "out",
+              "target_component": "Jammer",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Main Bus Fuse",
+              "source_terminal": "out",
+              "target_component": "Feed Pump",
+              "target_terminal": "in"
+            }
+          ]
+        },
+        "fuel": {
+          "bus": [
+            {
+              "source_component": "Main Tank",
+              "source_terminal": "out",
+              "target_component": "Main Valve",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Main Valve",
+              "source_terminal": "out",
+              "target_component": "Feed Pump",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Feed Pump",
+              "source_terminal": "out",
+              "target_component": "Thruster +X",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "RCS Tank",
+              "source_terminal": "out",
+              "target_component": "RCS Valve",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "RCS Valve",
+              "source_terminal": "out",
+              "target_component": "Thruster +Z",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "RCS Tank",
+              "source_terminal": "out",
+              "target_component": "Aux Valve",
+              "target_terminal": "in"
+            },
+            {
+              "source_component": "Aux Valve",
+              "source_terminal": "out",
+              "target_component": "Thruster -X",
+              "target_terminal": "in"
+            }
+          ]
+        },
+        "components": [
+          {
+            "class": "Solar Panel",
+            "name": "Solar Panel +X",
+            "enabled": true,
+            "position": [
+              0.8,
+              0.276313,
+              -0.2
+            ],
+            "rotation": [
+              35.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Area": 0.5,
+              "Efficiency": 0.4,
+              "Mass": 8.0
+            },
+            "models": [
+              {
+                "class": "Solar Panel Degradation Error Model",
+                "enabled": true,
+                "data": {
+                  "Degradation Rate": 0.0
+                }
+              }
+            ]
+          },
+          {
+            "class": "Solar Panel",
+            "name": "Solar Panel -X",
+            "enabled": true,
+            "position": [
+              -0.8,
+              0.276313,
+              -0.2
+            ],
+            "rotation": [
+              35.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Area": 0.5,
+              "Efficiency": 0.35,
+              "Mass": 8.0
+            }
+          },
+          {
+            "class": "Battery",
+            "name": "Battery",
+            "enabled": true,
+            "data": {
+              "Nominal Capacity": 120.0,
+              "Charge Fraction": 0.4,
+              "Mass": 8.0
+            },
+            "models": [
+              {
+                "class": "Intermittent Connection Error Model",
+                "enabled": true,
+                "data": {
+                  "Intermittent Mean": 0.0,
+                  "Intermittent Std": 0.0
+                }
+              },
+              {
+                "class": "Battery Leakage Error Model",
+                "enabled": true,
+                "data": {
+                  "Power Leakage Rate": 0.0
+                }
+              }
+            ]
+          },
+          {
+            "class": "Power Switch",
+            "name": "Main Bus Switch",
+            "enabled": true,
+            "data": {
+              "Is Open": false,
+              "Resistance": 0.01,
+              "Mass": 0.2
+            }
+          },
+          {
+            "class": "Power Fuse",
+            "name": "Main Bus Fuse",
+            "enabled": true,
+            "data": {
+              "Current Threshold": 50.0,
+              "Threshold Duration": 10.0,
+              "Reset Duration": 60.0,
+              "Resistance": 0.01,
+              "Mass": 0.2
+            }
+          },
+          {
+            "class": "Power Diode",
+            "name": "Payload Diode",
+            "enabled": true,
+            "data": {
+              "Resistance": 0.1,
+              "Mass": 0.1
+            }
+          },
+          {
+            "class": "Power Current Limiter",
+            "name": "Payload Limiter",
+            "enabled": true,
+            "data": {
+              "Current Limit": 8.0,
+              "Resistance": 0.01,
+              "Mass": 0.2
+            }
+          },
+          {
+            "class": "Power Voltage Regulator",
+            "name": "Payload Regulator",
+            "enabled": true,
+            "data": {
+              "Regulation Voltage": 28.0,
+              "Resistance": 0.1,
+              "Mass": 0.3
+            }
+          },
+          {
+            "class": "Power Switch",
+            "name": "Camera Switch",
+            "enabled": true,
+            "data": {
+              "Is Open": false,
+              "Resistance": 0.01,
+              "Mass": 0.2
+            }
+          },
+          {
+            "class": "Power Switch",
+            "name": "Radio Switch",
+            "enabled": true,
+            "data": {
+              "Is Open": false,
+              "Resistance": 0.01,
+              "Mass": 0.2
+            }
+          },
+          {
+            "class": "Power Sink",
+            "name": "Camera Load",
+            "enabled": true,
+            "data": {
+              "Is Active": true,
+              "Nominal Voltage Drop": 12.0,
+              "Nominal Power": 6.0,
+              "Resistance": 5.0,
+              "Mass": 0.2
+            }
+          },
+          {
+            "class": "Computer",
+            "name": "Computer",
+            "enabled": true,
+            "data": {
+              "Mass": 2.0
+            },
+            "models": [
+              {
+                "class": "Guidance Computer Noise Error Model",
+                "enabled": true,
+                "data": {
+                  "Noise Factor": 0.0,
+                  "Randomize": false
+                }
+              }
+            ]
+          },
+          {
+            "class": "Reaction Wheels",
+            "name": "Reaction Wheels",
+            "enabled": true,
+            "data": {
+              "Mass": 9.0
+            }
+          },
+          {
+            "class": "Receiver",
+            "name": "Receiver",
+            "enabled": true,
+            "rotation": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Antenna Gain": 6.0,
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "Transmitter",
+            "name": "Transmitter",
+            "enabled": true,
+            "rotation": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Antenna Gain": 6.0,
+              "Bit Rate": 20000.0,
+              "Mass": 1.0
+            },
+            "models": [
+              {
+                "class": "Transmitter Packet Corruption Error Model",
+                "enabled": true,
+                "data": {
+                  "Packet Corruption Fraction": 0.0
+                }
+              }
+            ]
+          },
+          {
+            "class": "Storage",
+            "name": "Storage",
+            "enabled": true,
+            "data": {
+              "Mass": 4.0
+            }
+          },
+          {
+            "class": "Camera",
+            "name": "Wide Field Camera",
+            "enabled": true,
+            "position": [
+              0.0,
+              -0.36,
+              -0.16
+            ],
+            "rotation": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Sample Rate": 10.0,
+              "Mass": 5.0,
+              "Aperture": 20.0,
+              "Min Field Of View": 5.0,
+              "Field Of View": 45.0,
+              "Max Field Of View": 90.0,
+              "Focusing Distance": 100000.0,
+              "Resolution": [
+                1024,
+                1024
+              ]
+            }
+          },
+          {
+            "class": "Charge Coupled Device",
+            "name": "Science CCD",
+            "enabled": true,
+            "position": [
+              0.0,
+              -0.36,
+              0.08
+            ],
+            "rotation": [
+              90.0,
+              0.0,
+              180.0
+            ],
+            "data": {
+              "Resolution": 64,
+              "Exposure Time": 0.01,
+              "Field Of View": 20.0,
+              "Capture On Tick": false,
+              "Mass": 3.0
+            }
+          },
+          {
+            "class": "GPS Sensor",
+            "name": "GPS Sensor",
+            "enabled": true,
+            "data": {
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "Magnetometer",
+            "name": "Magnetometer",
+            "enabled": true,
+            "data": {
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "Gyroscope",
+            "name": "Gyroscope",
+            "enabled": true,
+            "data": {
+              "Mass": 1.0
+            }
+          },
+          {
+            "class": "EM Sensor",
+            "name": "EM Sensor",
+            "enabled": true,
+            "rotation": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "RADAR",
+            "name": "Radar",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.36,
+              -0.16
+            ],
+            "rotation": [
+              -90.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Field Of View": 20.0,
+              "Power": 2000.0,
+              "Gain": 40.0,
+              "Detection Threshold": 10.0,
+              "Mass": 6.0
+            }
+          },
+          {
+            "class": "Laser Range Finder",
+            "name": "Laser Range Finder",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.36,
+              0.0
+            ],
+            "rotation": [
+              -90.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Operating Range": 100000.0,
+              "Range Accuracy Constant": 0.01,
+              "Mass": 1.0
+            }
+          },
+          {
+            "class": "Jammer",
+            "name": "Jammer",
+            "enabled": true,
+            "rotation": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Power": 25.0,
+              "Antenna Gain": 15.0,
+              "Lookup": "RFPattern.csv",
+              "Mass": 1.5
+            }
+          },
+          {
+            "class": "Fuel Source",
+            "name": "Main Tank",
+            "enabled": true,
+            "data": {
+              "Capacity": 50.0,
+              "Amount": 40.0,
+              "Dry Mass": 8.0,
+              "Maximum Outgoing Flow Rate": 2.0,
+              "Mass": 8.0
+            }
+          },
+          {
+            "class": "Fuel Source",
+            "name": "RCS Tank",
+            "enabled": true,
+            "data": {
+              "Capacity": 10.0,
+              "Amount": 8.0,
+              "Dry Mass": 2.0,
+              "Maximum Outgoing Flow Rate": 0.5,
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "Fuel Valve",
+            "name": "Main Valve",
+            "enabled": true,
+            "data": {
+              "Commanded Percent Open": 1.0,
+              "Max Flow Rate": 2.0,
+              "Mass": 0.5
+            }
+          },
+          {
+            "class": "Fuel Valve",
+            "name": "RCS Valve",
+            "enabled": true,
+            "data": {
+              "Commanded Percent Open": 1.0,
+              "Max Flow Rate": 0.5,
+              "Mass": 0.3
+            }
+          },
+          {
+            "class": "Fuel Valve",
+            "name": "Aux Valve",
+            "enabled": true,
+            "data": {
+              "Commanded Percent Open": 0.0,
+              "Max Flow Rate": 0.5,
+              "Mass": 0.3
+            },
+            "models": [
+              {
+                "class": "Fuel Leak Error Model",
+                "enabled": true,
+                "data": {
+                  "Degradation Rate": 0.0,
+                  "Leak Coefficient": 0.0,
+                  "Max Leak Fraction": 0.0,
+                  "Leak Onset Flow Rate": 1.0,
+                  "Force Failure": false
+                }
+              }
+            ]
+          },
+          {
+            "class": "Fuel Pump",
+            "name": "Feed Pump",
+            "enabled": true,
+            "data": {
+              "Max Flow Rate": 1.0,
+              "Efficiency": 0.9,
+              "Is Pump Enabled": false,
+              "Mass": 1.5
+            }
+          },
+          {
+            "class": "Cold Gas Thruster",
+            "name": "Thruster +X",
+            "enabled": true,
+            "position": [
+              0.5,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              90.0,
+              0.0
+            ],
+            "data": {
+              "Mass": 1.0
+            }
+          },
+          {
+            "class": "Cold Gas Thruster",
+            "name": "Thruster +Z",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.5
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Mass": 0.5
+            }
+          },
+          {
+            "class": "Cold Gas Thruster",
+            "name": "Thruster -X",
+            "enabled": true,
+            "position": [
+              -0.5,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              -90.0,
+              0.0
+            ],
+            "data": {
+              "Mass": 0.5
+            }
+          },
+          {
+            "class": "Docking Adapter",
+            "name": "Docking Adapter",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.36,
+              -0.015
+            ],
+            "rotation": [
+              -90.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Capture Distance": 0.2,
+              "Capture Angle": 25.0,
+              "Separation Force": 25.0,
+              "Separation Duration": 1.0,
+              "Mass": 5.0
+            }
+          }
+        ]
+      },
+      {
+        "id": "SC_ATLAS",
+        "name": "Atlas",
+        "orbit": {
+          "planet": "Earth",
+          "values": [
+            7200.0,
+            0.001,
+            51.6,
+            15.0,
+            0.0,
+            25.03
+          ],
+          "offset": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "physics": {
+          "override_mass": true,
+          "mass": 500.0,
+          "center_of_mass": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "inertia_tensor": [
+            [
+              80.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              80.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              80.0
+            ]
+          ]
+        },
+        "visualization": {
+          "mesh": "/ZendirAssetsSpace/Blueprints/Spacecraft/Landsat8/BP_Z_SC_Landsat8_Chassis",
+          "scale": 0.4,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reflectivity": 0.9,
+          "hide": false
+        },
+        "components": [
+          {
+            "class": "Docking Adapter",
+            "name": "Docking Adapter",
+            "enabled": true,
+            "position": [
+              0.0,
+              -0.36,
+              -0.015
+            ],
+            "rotation": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Capture Distance": 0.2,
+              "Capture Angle": 25.0,
+              "Separation Force": 25.0,
+              "Separation Duration": 1.0,
+              "Mass": 5.0
+            }
+          },
+          {
+            "class": "Physical Text",
+            "name": "Target Label",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.5,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Text": "ATLAS",
+              "Color": "#FFD600",
+              "Scale": 2.0,
+              "Mass": 0.1
+            }
+          }
+        ]
+      }
+    ],
+    "collections": [
+      {
+        "id": "Master Tutorial",
+        "space_assets": [
+          "SC_TRAINER"
+        ]
+      }
+    ],
+    "neutral": [
+      "SC_ATLAS"
+    ]
+  },
+  "objects": {
+    "ground": [
+      {
+        "id": "DRILL_SHIP",
+        "type": "vessel",
+        "name": "Drill Vessel",
+        "planet": "Earth",
+        "latitude": -33.86,
+        "longitude": 151.21,
+        "altitude": 1,
+        "scale": 160,
+        "color": "#FFD600",
+        "data": {
+          "heading": 90.0,
+          "speed": 0.0
+        }
+      },
+      {
+        "id": "DRILL_LABEL",
+        "type": "text",
+        "name": "Range Drill",
+        "planet": "Earth",
+        "latitude": -33.86,
+        "longitude": 151.21,
+        "altitude": 3,
+        "scale": 10000,
+        "color": "#FFD600",
+        "data": {
+          "text": "RANGE DRILL"
+        }
+      }
+    ],
+    "space": []
+  },
+  "events": [
+    {
+      "Enabled": false,
+      "Name": "[Link] Low bit rate",
+      "Time": 300,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Transmitter",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Data": {
+        "Bit Rate": 500.0
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Link] Bit rate restored",
+      "Time": 1500,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Transmitter",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Data": {
+        "Bit Rate": 20000.0
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Link] Packet corruption",
+      "Time": 420,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Transmitter-TransmitterPacketCorruptionErrorModel",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Data": {
+        "Packet Corruption Fraction": 0.25
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Link] Packet corruption cleared",
+      "Time": 1600,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Transmitter-TransmitterPacketCorruptionErrorModel",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Data": {
+        "Packet Corruption Fraction": 0.0
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Power] Solar panel -X degraded",
+      "Time": 300,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Solar Panel-SolarPanelDegradationErrorModel",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Target Name": "Solar Panel -X",
+      "Data": {
+        "Degradation Rate": 250000.0
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Power] Solar panel degradation cleared",
+      "Time": 1500,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Solar Panel-SolarPanelDegradationErrorModel",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Target Name": "Solar Panel -X",
+      "Data": {
+        "Degradation Rate": 0.0
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Power] Battery leak",
+      "Time": 480,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Battery-BatteryLeakageErrorModel",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Data": {
+        "Power Leakage Rate": 0.001
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Power] Battery leak stopped",
+      "Time": 1600,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Battery-BatteryLeakageErrorModel",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Data": {
+        "Power Leakage Rate": 0.0
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Power] Battery spikes",
+      "Time": 660,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Battery-IntermittentConnectionErrorModel",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Data": {
+        "Intermittent Mean": 1,
+        "Intermittent Std": 2
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Power] Camera load short",
+      "Time": 840,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Camera Load-ShortToGroundErrorModel",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Data": {
+        "Short Resistance": 0.05,
+        "Trigger Mean": 5.0,
+        "Trigger Std": 0.0
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Storage] Stored data corrupted",
+      "Time": 300,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Storage",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Data": {
+        "Corruption Fraction": 0.1,
+        "Corruption Intensity": 0.2
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Storage] Disk filled",
+      "Time": 600,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Storage",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Data": {
+        "Capacity": 100000
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Pointing] Guidance noise",
+      "Time": 300,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Computer-GuidanceComputerNoiseErrorModel",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Data": {
+        "Noise Factor": 0.005,
+        "Randomize": true
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Pointing] Guidance noise cleared",
+      "Time": 1500,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Computer-GuidanceComputerNoiseErrorModel",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Data": {
+        "Noise Factor": 0.0,
+        "Randomize": false
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Sensors] GPS sensor fault",
+      "Time": 300,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "GPS Sensor",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Data": {
+        "Fault State": 4
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Sensors] Magnetometer fault",
+      "Time": 480,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Magnetometer",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Data": {
+        "Fault State": 3
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Sensors] EM sensor fault",
+      "Time": 660,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "EM Sensor",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Data": {
+        "Fault State": 3
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Sensors] Gyroscope fault",
+      "Time": 840,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Gyroscope",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Data": {
+        "Fault State": 3
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Wheels] Reaction wheel stuck",
+      "Time": 300,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Reaction Wheels",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Data": {
+        "Stuck Index": 0
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Wheels] Reaction wheel freed",
+      "Time": 1500,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Reaction Wheels",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Data": {
+        "Nominal Index": 0
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Thrusters] Unexpected +X fire",
+      "Time": 300,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Thruster +X",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Data": {
+        "Active": true,
+        "Duration": 15.0
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Thrusters] -X failed off",
+      "Time": 480,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Thruster -X",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Data": {
+        "Dispersed Factor": 1.0
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Fuel] Aux valve leak",
+      "Time": 300,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Aux Valve-FuelLeakErrorModel",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Data": {
+        "Leak Coefficient": 0.05,
+        "Force Failure": true
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Docking] Align adapters",
+      "Time": 60,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Guidance",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Data": {
+        "Pointing": "relative",
+        "Target": "Docking Adapter",
+        "Alignment": "+z",
+        "Spacecraft": "SC_ATLAS",
+        "Component": "Docking Adapter"
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Docking] Approach and arm dock",
+      "Time": 180,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Rendezvous",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Data": {
+        "Target": "SC_ATLAS",
+        "Active": true,
+        "Component": "Docking Adapter",
+        "Dock": true,
+        "Offset X": 0.0,
+        "Offset Y": 0.0,
+        "Offset Z": 0.0
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[GPS] Spoof on",
+      "Time": 300,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "GPS",
+      "Data": {
+        "Type": "Spoofing",
+        "Enabled": true,
+        "Origin Latitude": -33.86,
+        "Origin Longitude": 151.21,
+        "Origin Altitude": 500000.0,
+        "Radius": 2000000.0,
+        "Spoof Latitude": 48.86,
+        "Spoof Longitude": 2.35,
+        "Spoof Altitude": 20000.0
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[GPS] Spoof off",
+      "Time": 1500,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "GPS",
+      "Data": {
+        "Type": "Spoofing",
+        "Enabled": false
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[GPS] Jammer on",
+      "Time": 300,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "GPS",
+      "Data": {
+        "Type": "Jamming",
+        "Action": "add",
+        "Jammer Latitude": -33.86,
+        "Jammer Longitude": 151.21,
+        "Jammer Altitude": 0.0,
+        "Effective Radiated Power": 250000.0,
+        "Beam Half Angle": 0.0,
+        "Path Loss Exponent": 2.0
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[GPS] Jammer off",
+      "Time": 1500,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "GPS",
+      "Data": {
+        "Type": "Jamming",
+        "Action": "remove",
+        "Index": "0"
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Cyber] Ping overlay",
+      "Time": 300,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Cyber",
+      "Target": "Spacecraft",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Data": {
+        "APID": 100,
+        "SubType": -1,
+        "Offset Bytes": 0,
+        "Payload": "DRILL",
+        "Encoding": "ascii",
+        "Expiry Seconds": 600.0,
+        "Clear On Reset": true
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Cyber] Ping hex overlay",
+      "Time": 700,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Cyber",
+      "Target": "Spacecraft",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Data": {
+        "APID": 100,
+        "SubType": -1,
+        "Offset Bytes": 12,
+        "Payload": "44 52 49 4C 4C",
+        "Encoding": "hex",
+        "Expiry Seconds": 300.0,
+        "Clear On Reset": true
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "[Cyber] Ping base64 overlay",
+      "Time": 1100,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Cyber",
+      "Target": "Spacecraft",
+      "Assets": [
+        "SC_TRAINER"
+      ],
+      "Data": {
+        "APID": 100,
+        "SubType": -1,
+        "Offset Bytes": 24,
+        "Payload": "RFJJTEw=",
+        "Encoding": "base64",
+        "Expiry Seconds": 180.0,
+        "Clear On Reset": true
+      }
+    }
+  ],
+  "questions": [
+    {
+      "section": "1 \u00b7 Orient",
+      "title": "Where do you change the team frequency?",
+      "description": "Open the panel, read the current frequency, and note it before you change anything.",
+      "type": "select",
+      "answer": {
+        "options": [
+          "Map",
+          "Control \u2192 Guidance",
+          "Telemetry \u2192 Telemetry Controls",
+          "Repair"
+        ],
+        "value": 2,
+        "reason": "Frequency, key, and bandwidth are one control. Apply it while a station is in view.",
+        "score": 5
+      }
+    },
+    {
+      "section": "1 \u00b7 Orient",
+      "title": "What is the battery nominal capacity?",
+      "description": "Read it from battery telemetry.",
+      "type": "number",
+      "answer": {
+        "value": 120,
+        "tolerance": 1,
+        "unit": "Wh",
+        "reason": "Trainer's battery is configured at 120 Wh and starts at 40% charge.",
+        "score": 5
+      }
+    },
+    {
+      "section": "2 \u00b7 Power",
+      "title": "Which solar panel was built with the higher efficiency?",
+      "description": "Point Solar Panel +X at the Sun, then compare the two panels in Telemetry.",
+      "type": "select",
+      "answer": {
+        "options": [
+          "Solar Panel +X",
+          "Solar Panel -X"
+        ],
+        "value": 0,
+        "reason": "Solar Panel +X is 40% efficient. Solar Panel -X is 35%.",
+        "score": 5
+      }
+    },
+    {
+      "section": "3 \u00b7 Imaging",
+      "title": "What text is painted on the ground mark near Sydney?",
+      "description": "Find it on the Map. Point Wide Field Camera at it and capture, then capture again with Science CCD.",
+      "type": "text",
+      "answer": {
+        "value": "RANGE DRILL",
+        "reason": "The ground mark is the text RANGE DRILL, near 34\u00b0S 151\u00b0E. It is not a target from a scored exercise.",
+        "score": 5
+      }
+    },
+    {
+      "section": "4 \u00b7 Link",
+      "title": "Where do you confirm the spacecraft heard a frequency change?",
+      "description": "After you apply 630 MHz during a pass, watch for a ping. Then set the frequency back to 612 MHz.",
+      "type": "select",
+      "answer": {
+        "options": [
+          "Map",
+          "Messages",
+          "Tasks",
+          "Schedule"
+        ],
+        "value": 1,
+        "reason": "The next ping in Messages is the confirmation. If it never arrives, restore the previous frequency.",
+        "score": 5
+      }
+    },
+    {
+      "section": "4 \u00b7 Link",
+      "title": "A stored image reaches the ground only after you\u2026",
+      "description": "Do this while a ground station is in view and the transmitter is powered. Then review the frame under Images.",
+      "type": "select",
+      "answer": {
+        "options": [
+          "Send Downlink",
+          "Reset the camera",
+          "Change frequency",
+          "Open the fuel valve"
+        ],
+        "value": 0,
+        "reason": "Capture stores the image on board. Downlink is what sends it. The link has to be in view with a positive budget.",
+        "score": 5
+      }
+    },
+    {
+      "section": "5 \u00b7 The rest of the console",
+      "title": "Which of these can you command on Trainer?",
+      "description": "Open each panel once. Leave the last one: there is no encryption form under Commands.",
+      "type": "checkbox",
+      "answer": {
+        "options": [
+          "Guidance",
+          "Downlink",
+          "Thruster",
+          "Dock",
+          "Jammer",
+          "An encryption form under Commands"
+        ],
+        "value": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "reason": "Encryption is changed with the frequency, under Telemetry \u2192 Telemetry Controls. The raw encryption command is not a form.",
+        "score": 5
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "enabled": true,
+      "name": "[Core] Battery past half",
+      "description": "Point Solar Panel +X at the Sun and hold it until the battery charge fraction reaches at least 50%. It starts at 40%.",
+      "type": "spacecraft",
+      "assets": [
+        "SC_TRAINER"
+      ],
+      "target": "Battery",
+      "target name": "",
+      "variable": "Charge Fraction",
+      "operation": ">=",
+      "value": "0.50",
+      "award": {
+        "points": 10,
+        "repeatable": false
+      },
+      "hidden": false
+    },
+    {
+      "enabled": true,
+      "name": "[Core] Image stored on board",
+      "description": "Capture with Wide Field Camera and with Science CCD. This completes when any capture is stored.",
+      "type": "spacecraft",
+      "assets": [
+        "SC_TRAINER"
+      ],
+      "target": "Storage",
+      "target name": "",
+      "variable": "Allocated",
+      "operation": ">=",
+      "value": "1",
+      "award": {
+        "points": 10,
+        "repeatable": false
+      },
+      "hidden": false
+    },
+    {
+      "enabled": false,
+      "name": "[Docking] Dock with Atlas",
+      "description": "Dock Trainer's docking adapter to Atlas. Use Rendezvous, then Dock, or let the armed approach fly it.",
+      "type": "spacecraft",
+      "assets": [
+        "SC_TRAINER"
+      ],
+      "target": "Docking Adapter",
+      "target name": "Docking Adapter",
+      "variable": "Is Docked",
+      "operation": "==",
+      "value": "true",
+      "award": {
+        "points": 10,
+        "repeatable": false
+      },
+      "hidden": false
+    },
+    {
+      "enabled": false,
+      "name": "[Fuel] Use the main tank",
+      "description": "Open the main valve, enable the feed pump, and fire Thruster +X long enough to use some propellant.",
+      "type": "spacecraft",
+      "assets": [
+        "SC_TRAINER"
+      ],
+      "target": "Fuel Source",
+      "target name": "Main Tank",
+      "variable": "Amount",
+      "operation": "<=",
+      "value": "39",
+      "award": {
+        "points": 10,
+        "repeatable": false
+      },
+      "hidden": false
+    },
+    {
+      "enabled": false,
+      "name": "[Power] Panel -X recovered",
+      "description": "After Solar Panel -X has been degraded, reset it and point it so it is producing power again.",
+      "type": "spacecraft",
+      "assets": [
+        "SC_TRAINER"
+      ],
+      "target": "Solar Panel",
+      "target name": "Solar Panel -X",
+      "variable": "Net Power",
+      "operation": ">=",
+      "value": "1",
+      "award": {
+        "points": 10,
+        "repeatable": false
+      },
+      "hidden": false,
+      "min_time": 360
+    }
+  ]
+}

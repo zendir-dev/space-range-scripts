@@ -1,0 +1,1122 @@
+{
+  "metadata": {
+    "name": "Meridian Sentinel",
+    "description": "Multi-domain training vignette (Storyboard v2, Charlie-aligned). Two separate domains linked only by adversary intent: (1) suborbital ballistic-missile warning/track under a threat corridor toward Melbourne, Australia, and (2) defensive space control -- diagnosing a Blue LEO collection gap created by a co-orbital Red RPO platform conducting proximity downlink/TT&C interference during the launch window. Blue Force (C2) flies two assets: 'Overwatch' (LEO, optical/EO monitoring of a known launch site) and 'Meridian' (MEO swing asset that tracks the missile using its CCD as an INFRARED PROXY, then investigates the LEO anomaly and Finds/Fixes the Red jammer). Kill chain is F2T2EA; Engage on Red is OUT OF SCOPE. HONEST LABELS: the CCD is an IR proxy (NOT OPIR); the collection gap is a downlink/TT&C effect (NOT an onboard 'sensor cannot understand its data' fault); the missile is SUBORBITAL (never an orbital constellation member). Pass times, corridor alignment, and the launch window are approximate -- re-validate on a dry run."
+  },
+  "simulation": {
+    "epoch": "2026/08/21 12:00:00",
+    "speed": 20.0,
+    "step_size": 0.1,
+    "integrator": "RK4",
+    "end_time": 0.0
+  },
+  "universe": {
+    "atmosphere": false,
+    "magnetosphere": false,
+    "gps": true,
+    "cloud_opacity": 0.6,
+    "cloud_contrast": 2.5,
+    "ambient_light": 0.25
+  },
+  "ground_stations": {
+    "locations": [
+      "Sydney",
+      "Auckland",
+      "Singapore",
+      "Dubai",
+      "Easter Island"
+    ],
+    "min_elevation": 0,
+    "max_range": 0,
+    "scale": 100
+  },
+  "teams": [
+    {
+      "enabled": true,
+      "id": 111111,
+      "password": "BLUE11",
+      "name": "Blue Force (C2)",
+      "key": 33,
+      "frequency": 470,
+      "collection": "Blue Force",
+      "color": "#0064FF"
+    },
+    {
+      "enabled": true,
+      "id": 222222,
+      "password": "RED099",
+      "name": "Red RPO (SHRIKE)",
+      "key": 88,
+      "frequency": 905,
+      "collection": "Red Force",
+      "color": "#FF3030"
+    }
+  ],
+  "assets": {
+    "space": [
+      {
+        "id": "SC_LEO",
+        "name": "Overwatch",
+        "orbit": {
+          "planet": "Earth",
+          "values": [
+            6900.0,
+            0.001,
+            50.0,
+            100.0,
+            0.0,
+            200.0
+          ],
+          "offset": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "physics": {
+          "override_mass": true,
+          "mass": 220.0,
+          "center_of_mass": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "inertia_tensor": [
+            [
+              35.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              35.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              35.0
+            ]
+          ]
+        },
+        "visualization": {
+          "mesh": "/ZendirAssetsSpace/Blueprints/Spacecraft/ZenSat/BP_Z_SC_ZenSat_Chassis",
+          "scale": 1.0,
+          "offset": [
+            0.0,
+            0.0,
+            0.12
+          ]
+        },
+        "controller": {
+          "safe_fraction": 0.1,
+          "capture_tax": 0.001,
+          "downlink_tax": 0.01,
+          "ping_interval": 20.0,
+          "reset_interval": 60.0,
+          "jamming_multiplier": 100.0,
+          "enable_rpo_software": false
+        },
+        "power": {
+          "bus": [
+            {
+              "source_component": "Solar Panel +X",
+              "source_terminal": "out",
+              "target_component": "Battery",
+              "target_terminal": "out"
+            },
+            {
+              "source_component": "Solar Panel -X",
+              "source_terminal": "out",
+              "target_component": "Battery",
+              "target_terminal": "out"
+            }
+          ]
+        },
+        "components": [
+          {
+            "class": "Solar Panel",
+            "name": "Solar Panel +X",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.8,
+              0.276313,
+              -0.2
+            ],
+            "rotation": [
+              35.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Area": 0.4,
+              "Efficiency": 0.4,
+              "Mass": 10.0
+            }
+          },
+          {
+            "class": "Solar Panel",
+            "name": "Solar Panel -X",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              -0.8,
+              0.276313,
+              -0.2
+            ],
+            "rotation": [
+              -35.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Area": 0.4,
+              "Efficiency": 0.4,
+              "Mass": 10.0
+            }
+          },
+          {
+            "class": "Battery",
+            "name": "Battery",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.2
+            ],
+            "data": {
+              "Nominal Capacity": 120.0,
+              "Charge Fraction": 1.0,
+              "Mass": 6.0
+            }
+          },
+          {
+            "class": "Computer",
+            "name": "Computer",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.2
+            ],
+            "data": {
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "Reaction Wheels",
+            "name": "Reaction Wheels",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.2
+            ],
+            "data": {
+              "Mass": 9.0
+            }
+          },
+          {
+            "class": "GPS Sensor",
+            "name": "GPS Sensor",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.2
+            ],
+            "data": {
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "Receiver",
+            "name": "Receiver",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              -0.36,
+              -0.16
+            ],
+            "rotation": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Antenna Gain": 3.0,
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "Transmitter",
+            "name": "Transmitter",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              -0.36,
+              -0.16
+            ],
+            "rotation": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Antenna Gain": 3.0,
+              "Bit Rate": 40000.0,
+              "Mass": 1.0
+            }
+          },
+          {
+            "class": "Storage",
+            "name": "Storage",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              -0.2
+            ],
+            "data": {
+              "Mass": 4.0
+            }
+          },
+          {
+            "class": "EM Sensor",
+            "name": "EM Sensor",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.36,
+              -0.16
+            ],
+            "rotation": [
+              -90.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "Camera",
+            "name": "Optical Camera",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              -0.36,
+              -0.16
+            ],
+            "rotation": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Sample Rate": 10.0,
+              "Mass": 3.0,
+              "Aperture": 150.0,
+              "Min Field Of View": 0.5,
+              "Field Of View": 5.0,
+              "Max Field Of View": 30.0,
+              "Focusing Distance": 700000.0,
+              "Resolution": [
+                2048,
+                2048
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "SC_MEO",
+        "name": "Meridian",
+        "orbit": {
+          "planet": "Earth",
+          "values": [
+            20000.0,
+            0.001,
+            55.0,
+            60.0,
+            0.0,
+            120.0
+          ],
+          "offset": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "physics": {
+          "override_mass": true,
+          "mass": 260.0,
+          "center_of_mass": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "inertia_tensor": [
+            [
+              42.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              42.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              42.0
+            ]
+          ]
+        },
+        "visualization": {
+          "mesh": "/ZendirAssetsSpace/Blueprints/Spacecraft/MRO/BP_Z_SC_MRO_Chassis",
+          "scale": 1.0,
+          "offset": [
+            0.0,
+            0.0,
+            0.12
+          ]
+        },
+        "controller": {
+          "safe_fraction": 0.1,
+          "capture_tax": 0.001,
+          "downlink_tax": 0.01,
+          "ping_interval": 20.0,
+          "reset_interval": 60.0,
+          "jamming_multiplier": 100.0,
+          "enable_rpo_software": false
+        },
+        "power": {
+          "bus": [
+            {
+              "source_component": "Solar Panel +X",
+              "source_terminal": "out",
+              "target_component": "Battery",
+              "target_terminal": "out"
+            },
+            {
+              "source_component": "Solar Panel -X",
+              "source_terminal": "out",
+              "target_component": "Battery",
+              "target_terminal": "out"
+            }
+          ]
+        },
+        "components": [
+          {
+            "class": "Solar Panel",
+            "name": "Solar Panel +X",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.8,
+              0.276313,
+              -0.2
+            ],
+            "rotation": [
+              35.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Area": 0.5,
+              "Efficiency": 0.4,
+              "Mass": 12.0
+            }
+          },
+          {
+            "class": "Solar Panel",
+            "name": "Solar Panel -X",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              -0.8,
+              0.276313,
+              -0.2
+            ],
+            "rotation": [
+              -35.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Area": 0.5,
+              "Efficiency": 0.4,
+              "Mass": 12.0
+            }
+          },
+          {
+            "class": "Battery",
+            "name": "Battery",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.2
+            ],
+            "data": {
+              "Nominal Capacity": 150.0,
+              "Charge Fraction": 1.0,
+              "Mass": 7.0
+            }
+          },
+          {
+            "class": "Computer",
+            "name": "Computer",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.2
+            ],
+            "data": {
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "Reaction Wheels",
+            "name": "Reaction Wheels",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.2
+            ],
+            "data": {
+              "Mass": 9.0
+            }
+          },
+          {
+            "class": "GPS Sensor",
+            "name": "GPS Sensor",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.2
+            ],
+            "data": {
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "Receiver",
+            "name": "Receiver",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              -0.36,
+              -0.16
+            ],
+            "rotation": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Antenna Gain": 3.0,
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "Transmitter",
+            "name": "Transmitter",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              -0.36,
+              -0.16
+            ],
+            "rotation": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Antenna Gain": 3.0,
+              "Bit Rate": 40000.0,
+              "Mass": 1.0
+            }
+          },
+          {
+            "class": "Storage",
+            "name": "Storage",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              -0.2
+            ],
+            "data": {
+              "Mass": 4.0
+            }
+          },
+          {
+            "class": "EM Sensor",
+            "name": "EM Sensor",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.36,
+              -0.16
+            ],
+            "rotation": [
+              -90.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "Camera",
+            "name": "Optical Camera",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              -0.36,
+              -0.16
+            ],
+            "rotation": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Sample Rate": 10.0,
+              "Mass": 3.0,
+              "Aperture": 250.0,
+              "Min Field Of View": 0.2,
+              "Field Of View": 1.5,
+              "Max Field Of View": 10.0,
+              "Focusing Distance": 3000000.0,
+              "Resolution": [
+                2048,
+                2048
+              ]
+            }
+          },
+          {
+            "class": "Charge Coupled Device",
+            "name": "CCD (IR Proxy)",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              -0.36,
+              -0.16
+            ],
+            "rotation": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Resolution": 64,
+              "Exposure Time": 0.05,
+              "Field Of View": 5.0,
+              "Capture On Tick": false
+            }
+          }
+        ]
+      },
+      {
+        "id": "SC_RED",
+        "name": "SHRIKE",
+        "orbit": {
+          "planet": "Earth",
+          "values": [
+            6900.0,
+            0.001,
+            50.0,
+            100.0,
+            0.0,
+            200.3
+          ],
+          "offset": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "physics": {
+          "override_mass": true,
+          "mass": 160.0,
+          "center_of_mass": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "inertia_tensor": [
+            [
+              28.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              28.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              28.0
+            ]
+          ]
+        },
+        "visualization": {
+          "mesh": "/ZendirAssetsSpace/Blueprints/Spacecraft/ZenSat/BP_Z_SC_ZenSat_Chassis",
+          "scale": 1.1,
+          "offset": [
+            0.0,
+            0.0,
+            0.12
+          ]
+        },
+        "controller": {
+          "safe_fraction": 0.1,
+          "capture_tax": 0.001,
+          "downlink_tax": 0.01,
+          "ping_interval": 15.0,
+          "reset_interval": 60.0,
+          "jamming_multiplier": 100.0,
+          "enable_rpo_software": true
+        },
+        "power": {
+          "bus": [
+            {
+              "source_component": "Solar Panel",
+              "source_terminal": "out",
+              "target_component": "Battery",
+              "target_terminal": "out"
+            }
+          ]
+        },
+        "components": [
+          {
+            "class": "Solar Panel",
+            "name": "Solar Panel",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.8,
+              0.276313,
+              -0.2
+            ],
+            "rotation": [
+              35.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Area": 0.3,
+              "Efficiency": 0.4,
+              "Mass": 10.0
+            }
+          },
+          {
+            "class": "Battery",
+            "name": "Battery",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.2
+            ],
+            "data": {
+              "Nominal Capacity": 80.0,
+              "Charge Fraction": 1.0,
+              "Mass": 5.0
+            }
+          },
+          {
+            "class": "Computer",
+            "name": "Computer",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.2
+            ],
+            "data": {
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "Reaction Wheels",
+            "name": "Reaction Wheels",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              0.2
+            ],
+            "data": {
+              "Mass": 9.0
+            }
+          },
+          {
+            "class": "Receiver",
+            "name": "Receiver",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              -0.36,
+              -0.16
+            ],
+            "rotation": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Antenna Gain": 3.0,
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "Transmitter",
+            "name": "Transmitter",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              -0.36,
+              -0.16
+            ],
+            "rotation": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Antenna Gain": 6.0,
+              "Bit Rate": 20000.0,
+              "Lookup": "RFPattern.csv",
+              "Mass": 1.0
+            }
+          },
+          {
+            "class": "Storage",
+            "name": "Storage",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.0,
+              -0.2
+            ],
+            "data": {
+              "Mass": 4.0
+            }
+          },
+          {
+            "class": "Jammer",
+            "name": "Jammer",
+            "mesh": "None",
+            "enabled": true,
+            "position": [
+              0.0,
+              -0.36,
+              -0.16
+            ],
+            "rotation": [
+              90.0,
+              90.0,
+              0.0
+            ],
+            "data": {
+              "Power": 50.0,
+              "Antenna Gain": 15.0,
+              "Lookup": "RFPattern.csv",
+              "Mass": 1.5
+            }
+          },
+          {
+            "class": "Text",
+            "name": "Callsign Label",
+            "enabled": true,
+            "position": [
+              0.0,
+              0.28,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "data": {
+              "Text": "SHRIKE",
+              "Color": "#FF3030",
+              "Scale": 40.0
+            }
+          }
+        ]
+      }
+    ],
+    "collections": [
+      {
+        "id": "Blue Force",
+        "space_assets": [
+          "SC_LEO",
+          "SC_MEO"
+        ]
+      },
+      {
+        "id": "Red Force",
+        "space_assets": [
+          "SC_RED"
+        ]
+      }
+    ]
+  },
+  "objects": {
+    "ground": [
+      {
+        "id": "GO_LAUNCH",
+        "type": "text",
+        "name": "Suspect Launch Complex",
+        "planet": "Earth",
+        "latitude": -25.0,
+        "longitude": 145.0,
+        "altitude": 3,
+        "scale": 180000,
+        "color": "#FF2020",
+        "data": {
+          "text": "LAUNCH COMPLEX"
+        }
+      },
+      {
+        "id": "GO_CORR1",
+        "type": "text",
+        "name": "Impact Corridor Waypoint 1",
+        "planet": "Earth",
+        "latitude": -29.0,
+        "longitude": 145.0,
+        "altitude": 3,
+        "scale": 160000,
+        "color": "#FFAA00",
+        "data": {
+          "text": "CORRIDOR"
+        }
+      },
+      {
+        "id": "GO_CORR2",
+        "type": "text",
+        "name": "Impact Corridor Waypoint 2",
+        "planet": "Earth",
+        "latitude": -33.0,
+        "longitude": 145.0,
+        "altitude": 3,
+        "scale": 160000,
+        "color": "#FFAA00",
+        "data": {
+          "text": "CORRIDOR"
+        }
+      },
+      {
+        "id": "GO_MELB",
+        "type": "text",
+        "name": "Melbourne (Defended Area)",
+        "planet": "Earth",
+        "latitude": -37.81,
+        "longitude": 144.96,
+        "altitude": 3,
+        "scale": 200000,
+        "color": "#00C8FF",
+        "data": {
+          "text": "MELBOURNE"
+        }
+      }
+    ],
+    "space": [
+      {
+        "name": "Suborbital BM (Threat)",
+        "orbit": [6900.0, 0.08, 42.0, 145.0, 270.0, 165.0],
+        "planet": "Earth",
+        "dynamic_type": "Orbit",
+        "mesh": "/ZendirAssetsSpace/Blueprints/Spacecraft/SecondStage/BP_Z_SC_SecondStage_Chassis",
+        "scale": 3.0,
+        "color": "#FF2020",
+        "trackable": true
+      }
+    ]
+  },
+  "events": [
+    {
+      "Enabled": true,
+      "Name": "Collection Gap ON - Blue LEO downlink corruption (Red proximity jam effect)",
+      "Time": 600.0,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Transmitter-TransmitterPacketCorruptionErrorModel",
+      "Assets": [
+        "SC_LEO"
+      ],
+      "Data": {
+        "Packet Corruption Fraction": 0.9
+      }
+    },
+    {
+      "Enabled": true,
+      "Name": "Collection Gap OFF - Blue LEO downlink restored (jam window ends)",
+      "Time": 1500.0,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Transmitter-TransmitterPacketCorruptionErrorModel",
+      "Assets": [
+        "SC_LEO"
+      ],
+      "Data": {
+        "Packet Corruption Fraction": 0.0
+      }
+    },
+    {
+      "Enabled": false,
+      "Name": "Collection Gap ALT - Blue LEO TT&C dropouts (optional flavor)",
+      "Time": 600.0,
+      "Repeat": false,
+      "Interval": 1.0,
+      "Type": "Spacecraft",
+      "Target": "Transmitter-IntermittentConnectionErrorModel",
+      "Assets": [
+        "SC_LEO"
+      ],
+      "Data": {
+        "Intermittent Mean": 2,
+        "Intermittent Std": 3
+      }
+    }
+  ],
+  "questions": [
+    {
+      "section": "AAR - Counterspace root cause",
+      "title": "What caused the loss of timely launch-site product at the ground?",
+      "description": "During the launch window, Blue LEO's site collects stopped arriving usefully at the ground. Identify the root cause.",
+      "type": "select",
+      "answer": {
+        "options": [
+          "Cloud cover / weather over the site",
+          "Bad tasking or cueing error by the operator",
+          "Red proximity downlink/TT&C interference (counterspace)",
+          "Onboard camera hardware failure on Blue LEO"
+        ],
+        "value": 2,
+        "reason": [
+          "Weather was not the cause; the link and product path were deliberately degraded.",
+          "Tasking was correct; the product path itself was interfered with.",
+          "Correct. Red's co-orbital RPO platform jammed Blue LEO's downlink/TT&C to hide the launch window.",
+          "The sensor was healthy; the effect was on the downlink/TT&C, not the payload."
+        ],
+        "score": 6
+      }
+    },
+    {
+      "section": "AAR - BM warning/track",
+      "title": "Along which line of longitude does the predicted impact corridor toward Melbourne run? (degrees East)",
+      "description": "Estimate the meridian along which the predicted ground track / impact corridor is oriented.",
+      "type": "number",
+      "answer": {
+        "value": 145,
+        "tolerance": 2,
+        "unit": "degE",
+        "reason": "The launch complex (~25 S, 145 E) and Melbourne (~37.8 S, 145 E) lie along roughly the 145 E meridian.",
+        "score": 4
+      }
+    },
+    {
+      "section": "AAR - Multi-orbit retask",
+      "title": "Which asset was retasked to prosecute the ballistic-missile track?",
+      "description": "When priorities conflicted, which Blue asset took the missile-track mission?",
+      "type": "select",
+      "answer": {
+        "options": [
+          "Blue LEO (Overwatch / Spacecraft A)",
+          "Blue MEO (Meridian / Spacecraft B)",
+          "Red RPO platform (SHRIKE)",
+          "Ground station only"
+        ],
+        "value": 1,
+        "reason": [
+          "The LEO was the degraded site monitor; it did not swing to the missile.",
+          "Correct. The MEO swing asset was retasked to track the missile using its CCD as an IR proxy.",
+          "Red is the adversary jammer, not a Blue tracking asset.",
+          "Ground stations receive product; they do not perform the on-orbit track."
+        ],
+        "score": 4
+      }
+    },
+    {
+      "section": "AAR - Priority conflict",
+      "title": "When priorities conflicted, which task took precedence?",
+      "description": "Investigate the own-force collection anomaly, or prosecute the ballistic missile?",
+      "type": "select",
+      "answer": {
+        "options": [
+          "Investigate the Blue LEO collection anomaly first",
+          "Prosecute the ballistic-missile track first"
+        ],
+        "value": 1,
+        "reason": [
+          "The missile posed the higher-priority threat to the Melbourne corridor and was prosecuted first.",
+          "Correct. The BM threat to the Melbourne corridor outranked diagnosing the own-force anomaly."
+        ],
+        "score": 4
+      }
+    },
+    {
+      "section": "AAR - Sensor labeling",
+      "title": "Which MEO sensor was used as an infrared proxy to detect/track the missile?",
+      "description": "Name the sensor used on Blue MEO to convey infrared-like launch/track phenomenology (proxy, not validated OPIR).",
+      "type": "text",
+      "answer": {
+        "value": "CCD",
+        "reason": "The MEO used its Charge Coupled Device (CCD) as an IR proxy. It is not OPIR and makes no OPIR radiometric claim.",
+        "score": 4
+      }
+    }
+  ]
+}

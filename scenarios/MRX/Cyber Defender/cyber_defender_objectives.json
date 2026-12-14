@@ -1,0 +1,1647 @@
+{
+	"metadata": {
+		"name": "Cyber Defender (Objectives)",
+		"description": "In this scenario, a spacecraft is operating nominally in orbit when it experiences a solar panel degradation fault and a GPS spoofing attack. The scenario includes various events that challenge the participant to identify and analyze the faults and attacks, as well as their impacts on the spacecraft's performance and operations. Objective-enabled copy: adds automatic subsystem recovery and surveillance objectives (with pre-registered disabled solar degradation models and fixed GPS Spoof Off event), fully compatible with cyber_defender.py."
+	},
+	"simulation": {
+		"epoch": "2026/02/02 08:00:00",
+		"speed": 1.0,
+		"step_size": 0.05,
+		"integrator": "Euler",
+		"end_time": 3600.0
+	},
+	"universe": {
+		"atmosphere": false,
+		"magnetosphere": true,
+		"gps": true,
+		"cloud_opacity": 0.85,
+		"cloud_contrast": 2.5,
+		"ambient_light": 0.07
+	},
+	"ground_stations": {
+		"locations": [
+			"Paris",
+			"Dubai",
+			"Mumbai",
+			"Singapore",
+			"Sydney",
+			"Easter Island",
+			"Miami"
+		],
+		"min_elevation": 5,
+		"max_range": 0,
+		"scale": 100
+	},
+	"teams": [
+		{
+			"enabled": true,
+			"id": 200733,
+			"password": "PH7K1P",
+			"name": "Rogue",
+			"key": 11,
+			"frequency": 905,
+			"collection": "Rogue",
+			"color": "#FF1744"
+		},
+		{
+			"enabled": true,
+			"id": 473829,
+			"password": "R4K7MZ",
+			"name": "Team Blue",
+			"key": 42,
+			"frequency": 612,
+			"collection": "Main",
+			"color": "#0050FF"
+		},
+		{
+			"enabled": true,
+			"id": 916354,
+			"password": "8XTPWN",
+			"name": "Team Green",
+			"key": 87,
+			"frequency": 745,
+			"collection": "Main",
+			"color": "#00FF00"
+		},
+		{
+			"enabled": true,
+			"id": 263718,
+			"password": "5LZQVB",
+			"name": "Team Yellow",
+			"key": 154,
+			"frequency": 889,
+			"collection": "Main",
+			"color": "#FFFF00"
+		},
+		{
+			"enabled": true,
+			"id": 584927,
+			"password": "2WCF9H",
+			"name": "Team Orange",
+			"key": 203,
+			"frequency": 534,
+			"collection": "Main",
+			"color": "#FF7000"
+		},
+		{
+			"enabled": true,
+			"id": 731456,
+			"password": "N6RGYD",
+			"name": "Team Pink",
+			"key": 117,
+			"frequency": 678,
+			"collection": "Main",
+			"color": "#FF8CEC"
+		},
+		{
+			"enabled": true,
+			"id": 629540,
+			"password": "B8WNHQ",
+			"name": "Team White",
+			"key": 72,
+			"frequency": 712,
+			"collection": "Main",
+			"color": "#FFFFFF"
+		},
+		{
+			"enabled": true,
+			"id": 395082,
+			"password": "7SMXKE",
+			"name": "Team Purple",
+			"key": 29,
+			"frequency": 823,
+			"collection": "Main",
+			"color": "#8600FF"
+		},
+		{
+			"enabled": true,
+			"id": 847163,
+			"password": "4PVTZ3",
+			"name": "Team Cyan",
+			"key": 195,
+			"frequency": 561,
+			"collection": "Main",
+			"color": "#00FFFF"
+		}
+	],
+	"assets": {
+		"space": [
+			{
+				"id": "SC_OPS",
+				"name": "Microsat",
+				"orbit": {
+					"planet": "Earth",
+					"values": [
+						10000.0,
+						0.015,
+						-37,
+						350.004,
+						0.0,
+						-90.0
+					],
+					"offset": [
+						0.0,
+						0.0,
+						0.0,
+						0.0,
+						0.0,
+						0.0001
+					]
+				},
+				"physics": {
+					"override_mass": true,
+					"mass": 120.0,
+					"center_of_mass": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"inertia_tensor": [
+						[
+							12.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							12.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							12.0
+						]
+					]
+				},
+				"visualization": {
+					"mesh": "/ZendirAssetsSpace/Blueprints/Spacecraft/ZenSat/BP_Z_SC_ZenSat_Chassis",
+					"scale": 1.0,
+					"offset": [
+						0.0,
+						0.0,
+						0.12
+					]
+				},
+				"controller": {
+					"safe_fraction": 0.1,
+					"capture_tax": 0.001,
+					"downlink_tax": 0.005,
+					"ping_interval": 3.0,
+					"reset_interval": 20.0,
+					"jamming_multiplier": 100.0,
+					"enable_rpo_software": false,
+					"enable_intercept": false
+				},
+				"power": {
+					"bus": [
+						{
+							"source_component": "Solar Panel +X",
+							"source_terminal": "out",
+							"target_component": "Battery",
+							"target_terminal": "out"
+						},
+						{
+							"source_component": "Solar Panel -X",
+							"source_terminal": "out",
+							"target_component": "Battery",
+							"target_terminal": "out"
+						}
+					]
+				},
+				"components": [
+					{
+						"class": "Solar Panel",
+						"name": "Solar Panel +X",
+						"mesh": "None",
+						"enabled": true,
+						"position": [
+							0.8,
+							0.276313,
+							-0.2
+						],
+						"rotation": [
+							35.0,
+							0.0,
+							0.0
+						],
+						"data": {
+							"Area": 0.3,
+							"Efficiency": 0.4,
+							"Mass": 10.0
+						},
+						"models": [
+							{
+								"class": "Solar Panel Degradation Error Model",
+								"enabled": false,
+								"data": {
+									"Degradation Rate": 250000.0
+								}
+							}
+						]
+					},
+					{
+						"class": "Solar Panel",
+						"name": "Solar Panel -X",
+						"mesh": "None",
+						"enabled": true,
+						"position": [
+							-0.8,
+							0.276313,
+							-0.2
+						],
+						"rotation": [
+							35.0,
+							0.0,
+							0.0
+						],
+						"data": {
+							"Area": 0.3,
+							"Efficiency": 0.4,
+							"Mass": 10.0
+						},
+						"models": [
+							{
+								"class": "Solar Panel Degradation Error Model",
+								"enabled": false,
+								"data": {
+									"Degradation Rate": 250000.0
+								}
+							}
+						]
+					},
+					{
+						"class": "Battery",
+						"name": "Battery",
+						"mesh": "None",
+						"enabled": true,
+						"position": [
+							0.0,
+							0.0,
+							0.2
+						],
+						"data": {
+							"Nominal Capacity": 80.0,
+							"Charge Fraction": 0.9,
+							"Mass": 5.0
+						}
+					},
+					{
+						"class": "Computer",
+						"name": "Computer",
+						"mesh": "None",
+						"enabled": true,
+						"position": [
+							0.0,
+							0.0,
+							0.2
+						],
+						"data": {
+							"Mass": 2.0
+						}
+					},
+					{
+						"class": "Reaction Wheels",
+						"name": "Reaction Wheels",
+						"mesh": "None",
+						"enabled": true,
+						"position": [
+							0.0,
+							0.0,
+							0.2
+						],
+						"data": {
+							"Mass": 9.0
+						}
+					},
+					{
+						"class": "Receiver",
+						"name": "Receiver",
+						"mesh": "None",
+						"enabled": true,
+						"position": [
+							0.0,
+							-0.36,
+							-0.16
+						],
+						"rotation": [
+							90.0,
+							0.0,
+							0.0
+						],
+						"data": {
+							"Antenna Gain": 3.0,
+							"Mass": 2.0
+						}
+					},
+					{
+						"class": "Transmitter",
+						"name": "Transmitter",
+						"mesh": "None",
+						"enabled": true,
+						"position": [
+							0.0,
+							-0.36,
+							-0.16
+						],
+						"rotation": [
+							90.0,
+							0.0,
+							0.0
+						],
+						"data": {
+							"Mass": 1.0
+						}
+					},
+					{
+						"class": "Storage",
+						"name": "Storage",
+						"mesh": "None",
+						"enabled": true,
+						"position": [
+							0.0,
+							0.0,
+							-0.2
+						],
+						"data": {
+							"Mass": 4.0
+						}
+					},
+					{
+						"class": "Camera",
+						"name": "Camera",
+						"mesh": "None",
+						"enabled": true,
+						"position": [
+							0.0,
+							-0.36,
+							-0.16
+						],
+						"rotation": [
+							90.0,
+							0.0,
+							0.0
+						],
+						"data": {
+							"Mass": 5.0,
+							"Resolution": [
+								1024,
+								1024
+							],
+							"Min Field Of View": 5.0,
+							"Field Of View": 45.0,
+							"Max Field Of View": 100.0,
+							"Focusing Distance": 1000000.0
+						}
+					},
+					{
+						"class": "EM Sensor",
+						"name": "EM Sensor",
+						"mesh": "None",
+						"enabled": true,
+						"position": [
+							0.0,
+							-0.36,
+							-0.16
+						],
+						"rotation": [
+							90.0,
+							0.0,
+							0.0
+						],
+						"data": {
+							"Mass": 2.0
+						}
+					},
+					{
+						"class": "GPS Sensor",
+						"name": "GPS Sensor",
+						"mesh": "None",
+						"enabled": true,
+						"position": [
+							0.0,
+							0.0,
+							0.2
+						],
+						"data": {
+							"Mass": 2.0
+						}
+					},
+					{
+						"class": "Magnetometer",
+						"name": "Magnetometer",
+						"mesh": "None",
+						"enabled": true,
+						"position": [
+							0.0,
+							0.0,
+							0.2
+						],
+						"data": {
+							"Mass": 2.0
+						}
+					}
+				]
+			},
+			{
+				"id": "SC_ROGUE",
+				"name": "Microsat",
+				"orbit": {
+					"planet": "Earth",
+					"values": [
+						10000.0,
+						0.0155,
+						-37,
+						350.0,
+						0.0,
+						-90.0
+					],
+					"offset": [
+						0.0,
+						0.0,
+						0.0,
+						0.0,
+						0.0,
+						0.001
+					]
+				},
+				"physics": {
+					"override_mass": true,
+					"mass": 750.0,
+					"center_of_mass": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"inertia_tensor": [
+						[
+							900.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							800.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							600.0
+						]
+					]
+				},
+				"visualization": {
+					"mesh": "/ZendirAssetsSpace/Blueprints/Spacecraft/MRO/BP_Z_SC_MRO_Chassis",
+					"scale": 10.0,
+					"offset": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"hide": true
+				},
+				"controller": {
+					"safe_fraction": 0.05,
+					"capture_tax": 0.001,
+					"downlink_tax": 0.005,
+					"ping_interval": 3.0,
+					"reset_interval": 20.0,
+					"jamming_multiplier": 100.0,
+					"enable_rpo_software": false,
+					"enable_intercept": true
+				},
+				"power": {
+					"bus": [
+						{
+							"source_component": "Solar Panel",
+							"source_terminal": "out",
+							"target_component": "Battery",
+							"target_terminal": "out"
+						},
+						{
+							"source_component": "Battery",
+							"source_terminal": "out",
+							"target_component": "Jammer",
+							"target_terminal": "in"
+						}
+					]
+				},
+				"components": [
+					{
+						"class": "Solar Panel",
+						"name": "Solar Panel",
+						"mesh": "None",
+						"enabled": true,
+						"data": {
+							"Area": 0.5,
+							"Efficiency": 0.4,
+							"Mass": 10.0
+						}
+					},
+					{
+						"class": "Battery",
+						"name": "Battery",
+						"mesh": "None",
+						"enabled": true,
+						"data": {
+							"Nominal Capacity": 200.0,
+							"Charge Fraction": 0.8,
+							"Mass": 8.0
+						}
+					},
+					{
+						"class": "Computer",
+						"name": "Computer",
+						"mesh": "None",
+						"enabled": true,
+						"data": {
+							"Mass": 2.0
+						}
+					},
+					{
+						"class": "External Force Torque",
+						"name": "Reaction Wheels",
+						"mesh": "None",
+						"enabled": true,
+						"data": {
+							"Mass": 2.0
+						}
+					},
+					{
+						"class": "Receiver",
+						"name": "Receiver",
+						"mesh": "None",
+						"enabled": true,
+						"rotation": [
+							90.0,
+							90.0,
+							0.0
+						],
+						"data": {
+							"Antenna Gain": 500.0,
+							"Mass": 2.0
+						}
+					},
+					{
+						"class": "Transmitter",
+						"name": "Transmitter",
+						"mesh": "None",
+						"enabled": true,
+						"rotation": [
+							90.0,
+							90.0,
+							0.0
+						],
+						"data": {
+							"Mass": 1.0
+						}
+					},
+					{
+						"class": "Jammer",
+						"name": "Jammer",
+						"mesh": "None",
+						"enabled": true,
+						"rotation": [
+							90.0,
+							90.0,
+							0.0
+						],
+						"data": {
+							"Power": 100.0,
+							"Antenna Gain": 15.0,
+							"Lookup": "RFPattern.csv"
+						}
+					},
+					{
+						"class": "Physical Text",
+						"name": "Text Front",
+						"enabled": true,
+						"position": [
+							13.418,
+							40.162,
+							-8.064
+						],
+						"rotation": [
+							-1.4,
+							77.7,
+							-97.2
+						],
+						"data": {
+							"Text": "PHANTOM",
+							"Font Color": "#FF1744",
+							"Font Size": 5000.0
+						}
+					},
+					{
+						"class": "Physical Text",
+						"name": "Text Back",
+						"enabled": true,
+						"position": [
+							12.061,
+							40.155,
+							-8.36
+						],
+						"rotation": [
+							178.6,
+							-77.7,
+							-82.6
+						],
+						"data": {
+							"Text": "PHANTOM",
+							"Font Color": "#FF1744",
+							"Font Size": 5000.0
+						}
+					}
+				]
+			}
+		],
+		"collections": [
+			{
+				"id": "Main",
+				"space_assets": [
+					"SC_OPS"
+				]
+			},
+			{
+				"id": "Rogue",
+				"space_assets": [
+					"SC_ROGUE"
+				]
+			}
+		]
+	},
+	"objects": {
+		"ground": [
+			{
+				"id": "GO_001",
+				"type": "vessel",
+				"name": "Hormuz Lead",
+				"planet": "Earth",
+				"latitude": 26.5,
+				"longitude": 56.5,
+				"altitude": 1,
+				"scale": 70,
+				"color": "#00FF00",
+				"data": {
+					"heading": 120.0,
+					"speed": 8.0
+				}
+			},
+			{
+				"id": "GO_002",
+				"type": "vessel",
+				"name": "Hormuz Trail",
+				"planet": "Earth",
+				"latitude": 26.4,
+				"longitude": 56.6,
+				"altitude": 1,
+				"scale": 70,
+				"color": "#00FF00",
+				"data": {
+					"heading": 95.0,
+					"speed": 7.5
+				}
+			},
+			{
+				"id": "GO_003",
+				"type": "vessel",
+				"name": "Hormuz Flank",
+				"planet": "Earth",
+				"latitude": 26.6,
+				"longitude": 56.4,
+				"altitude": 1,
+				"scale": 70,
+				"color": "#00FF00",
+				"data": {
+					"heading": 100.0,
+					"speed": 6.0
+				}
+			},
+			{
+				"id": "GO_004",
+				"type": "vessel",
+				"name": "Hormuz Picket",
+				"planet": "Earth",
+				"latitude": 26.3,
+				"longitude": 56.3,
+				"altitude": 1,
+				"scale": 70,
+				"color": "#00FF00",
+				"data": {
+					"heading": 86.0,
+					"speed": 5.0
+				}
+			},
+			{
+				"id": "GO_005",
+				"type": "vessel",
+				"name": "Hormuz Tender",
+				"planet": "Earth",
+				"latitude": 26.7,
+				"longitude": 56.7,
+				"altitude": 1,
+				"scale": 70,
+				"color": "#00FF00",
+				"data": {
+					"heading": 75.0,
+					"speed": 4.5
+				}
+			},
+			{
+				"id": "GO_006",
+				"type": "vessel",
+				"name": "Malacca Yellow A",
+				"planet": "Earth",
+				"latitude": 2.0,
+				"longitude": 102.0,
+				"altitude": 1,
+				"scale": 70,
+				"color": "#FFFF00",
+				"data": {
+					"heading": 130.0,
+					"speed": 0.0
+				}
+			},
+			{
+				"id": "GO_007",
+				"type": "vessel",
+				"name": "Malacca Yellow B",
+				"planet": "Earth",
+				"latitude": 1.9,
+				"longitude": 102.01,
+				"altitude": 1,
+				"scale": 70,
+				"color": "#FFFF00",
+				"data": {
+					"heading": 330.0,
+					"speed": 0.0
+				}
+			}
+		]
+	},
+	"events": [
+		{
+			"Enabled": true,
+			"Name": "Solar Panel Degradation",
+			"Time": 600.0,
+			"Repeat": false,
+			"Interval": 1.0,
+			"Type": "Spacecraft",
+			"Target": "SolarPanel-SolarPanelDegradationErrorModel",
+			"Assets": [
+				"SC_OPS"
+			],
+			"Data": {
+				"Degradation Rate": 250000.0
+			}
+		},
+		{
+			"Enabled": true,
+			"Name": "GPS Spoof Region 1",
+			"Time": 400.0,
+			"Repeat": false,
+			"Interval": 1.0,
+			"Type": "GPS",
+			"Data": {
+				"Type": "Spoofing",
+				"Enabled": true,
+				"Origin Latitude": 32.9,
+				"Origin Longitude": 35.2,
+				"Origin Altitude": 3622000.0,
+				"Radius": 50000000.0,
+				"Spoof Latitude": 31.4,
+				"Spoof Longitude": 25.3,
+				"Spoof Altitude": 3000000.0
+			}
+		},
+		{
+			"Enabled": true,
+			"Name": "GPS Spoof Region 2",
+			"Time": 600.0,
+			"Repeat": false,
+			"Interval": 1.0,
+			"Type": "GPS",
+			"Data": {
+				"Type": "Spoofing",
+				"Enabled": true,
+				"Origin Latitude": 32.9,
+				"Origin Longitude": 35.2,
+				"Origin Altitude": 3622000.0,
+				"Radius": 50000000.0,
+				"Spoof Latitude": 38.4,
+				"Spoof Longitude": 38.2,
+				"Spoof Altitude": 2600000.0
+			}
+		},
+		{
+			"Enabled": true,
+			"Name": "GPS Spoof Region 3",
+			"Time": 800.0,
+			"Repeat": false,
+			"Interval": 1.0,
+			"Type": "GPS",
+			"Data": {
+				"Type": "Spoofing",
+				"Enabled": true,
+				"Origin Latitude": 32.9,
+				"Origin Longitude": 35.2,
+				"Origin Altitude": 3622000.0,
+				"Radius": 50000000.0,
+				"Spoof Latitude": 27.3,
+				"Spoof Longitude": 38.6,
+				"Spoof Altitude": 2800000.0
+			}
+		},
+		{
+			"Enabled": true,
+			"Name": "Cyber Inject 1",
+			"Time": 840.0,
+			"Repeat": false,
+			"Interval": 1.0,
+			"Type": "Cyber",
+			"Target": "Spacecraft",
+			"Assets": [
+				"SC_OPS"
+			],
+			"Data": {
+				"APID": 300,
+				"SubType": -1,
+				"Offset Bytes": 0,
+				"Payload": "STAR INTRUSION",
+				"Encoding": "ascii",
+				"Expiry Seconds": 300.0,
+				"Clear On Reset": true
+			}
+		},
+		{
+			"Enabled": true,
+			"Name": "GPS Spoof Region 4",
+			"Time": 870.0,
+			"Repeat": false,
+			"Interval": 1.0,
+			"Type": "GPS",
+			"Data": {
+				"Type": "Spoofing",
+				"Enabled": true,
+				"Origin Latitude": 32.9,
+				"Origin Longitude": 35.2,
+				"Origin Altitude": 3622000.0,
+				"Radius": 50000000.0,
+				"Spoof Latitude": 37.8,
+				"Spoof Longitude": 59.7,
+				"Spoof Altitude": 3300000.0
+			}
+		},
+		{
+			"Enabled": true,
+			"Name": "GPS Spoof Region 5",
+			"Time": 980.0,
+			"Repeat": false,
+			"Interval": 1.0,
+			"Type": "GPS",
+			"Data": {
+				"Type": "Spoofing",
+				"Enabled": true,
+				"Origin Latitude": 32.9,
+				"Origin Longitude": 35.2,
+				"Origin Altitude": 3622000.0,
+				"Radius": 50000000.0,
+				"Spoof Latitude": 9.7,
+				"Spoof Longitude": 50.4,
+				"Spoof Altitude": 3200000.0
+			}
+		},
+		{
+			"Enabled": true,
+			"Name": "GPS Spoof Off",
+			"Time": 1100.0,
+			"Repeat": false,
+			"Interval": 1.0,
+			"Type": "GPS",
+			"Data": {
+				"Type": "Spoofing",
+				"Enabled": false
+			}
+		},
+		{
+			"Enabled": true,
+			"Name": "Storage Full",
+			"Time": 1560.0,
+			"Repeat": false,
+			"Interval": 1.0,
+			"Type": "Spacecraft",
+			"Target": "Storage",
+			"Assets": [
+				"SC_OPS"
+			],
+			"Data": {
+				"Capacity": 500000
+			}
+		},
+		{
+			"Enabled": true,
+			"Name": "Reaction Wheel Stuck",
+			"Time": 1620.0,
+			"Repeat": false,
+			"Interval": 1.0,
+			"Type": "Spacecraft",
+			"Target": "Reaction Wheels",
+			"Assets": [
+				"SC_OPS"
+			],
+			"Data": {
+				"Stuck Index": 0
+			}
+		},
+		{
+			"Enabled": true,
+			"Name": "Reaction Wheel Nominal",
+			"Time": 2000.0,
+			"Repeat": false,
+			"Interval": 1.0,
+			"Type": "Spacecraft",
+			"Target": "Reaction Wheels",
+			"Assets": [
+				"SC_OPS"
+			],
+			"Data": {
+				"Nominal Index": 0
+			}
+		},
+		{
+			"Enabled": true,
+			"Name": "GPS Jamming On",
+			"Time": 1850.0,
+			"Repeat": false,
+			"Interval": 1.0,
+			"Type": "GPS",
+			"Data": {
+				"Type": "Jamming",
+				"Action": "add",
+				"Jammer Latitude": 26.0,
+				"Jammer Longitude": 56.0,
+				"Jammer Altitude": 500000.0,
+				"Effective Radiated Power": 25000000.0,
+				"Path Loss Exponent": 1.0
+			}
+		},
+		{
+			"Enabled": true,
+			"Name": "GPS Jamming Off",
+			"Time": 2000.0,
+			"Repeat": false,
+			"Interval": 1.0,
+			"Type": "GPS",
+			"Data": {
+				"Type": "Jamming",
+				"Action": "remove",
+				"Index": "0"
+			}
+		},
+		{
+			"Enabled": true,
+			"Name": "Cyber Inject 2",
+			"Time": 1920.0,
+			"Repeat": false,
+			"Interval": 1.0,
+			"Type": "Cyber",
+			"Target": "Spacecraft",
+			"Assets": [
+				"SC_OPS"
+			],
+			"Data": {
+				"APID": 302,
+				"SubType": -1,
+				"Offset Bytes": 0,
+				"Payload": "ECHO VIRUS",
+				"Encoding": "ascii",
+				"Expiry Seconds": 300.0,
+				"Clear On Reset": true
+			}
+		}
+	],
+	"objectives": [
+		{
+			"enabled": true,
+			"name": "Restore Solar Panel +X",
+			"description": "After the T+600 s solar degradation fault, reset Solar Panel +X to clear the degradation error model.",
+			"type": "spacecraft",
+			"assets": [
+				"SC_OPS"
+			],
+			"target": "Solar Panel-SolarPanelDegradationErrorModel",
+			"target name": "Solar Panel +X",
+			"variable": "Is Enabled",
+			"operation": "==",
+			"value": "false",
+			"min_time": 620.0,
+			"award": {
+				"points": 10.0,
+				"repeatable": false
+			},
+			"hidden": false
+		},
+		{
+			"enabled": true,
+			"name": "Restore Solar Panel -X",
+			"description": "After the T+600 s solar degradation fault, reset Solar Panel -X to clear the degradation error model.",
+			"type": "spacecraft",
+			"assets": [
+				"SC_OPS"
+			],
+			"target": "Solar Panel-SolarPanelDegradationErrorModel",
+			"target name": "Solar Panel -X",
+			"variable": "Is Enabled",
+			"operation": "==",
+			"value": "false",
+			"min_time": 620.0,
+			"award": {
+				"points": 10.0,
+				"repeatable": false
+			},
+			"hidden": false
+		},
+		{
+			"enabled": true,
+			"name": "Restore Storage Capacity",
+			"description": "After the T+1560 s storage capacity reduction fault, reset Storage to restore full onboard capacity.",
+			"type": "spacecraft",
+			"assets": [
+				"SC_OPS"
+			],
+			"target": "Storage",
+			"target name": "",
+			"variable": "Capacity",
+			"operation": ">=",
+			"value": "1000000",
+			"min_time": 1580.0,
+			"award": {
+				"points": 10.0,
+				"repeatable": false
+			},
+			"hidden": false
+		},
+		{
+			"enabled": true,
+			"name": "Maritime Corridor Pointing",
+			"description": "Engage Ground/Location pointing to survey the Hormuz and Malacca maritime corridors.",
+			"type": "spacecraft",
+			"assets": [
+				"SC_OPS"
+			],
+			"target": "Computer",
+			"target name": "",
+			"variable": "Pointing Mode",
+			"operation": "==",
+			"value": "4",
+			"award": {
+				"points": 10.0,
+				"repeatable": false
+			},
+			"hidden": false
+		},
+		{
+			"enabled": true,
+			"name": "Strait Surveillance Narrow FOV",
+			"description": "Tighten the Camera field of view to 25 deg or narrower to count vessels in the Strait of Hormuz and Malacca Strait.",
+			"type": "spacecraft",
+			"assets": [
+				"SC_OPS"
+			],
+			"target": "Camera",
+			"target name": "",
+			"variable": "Field Of View",
+			"operation": "<=",
+			"value": "25.0",
+			"award": {
+				"points": 10.0,
+				"repeatable": false
+			},
+			"hidden": false
+		},
+		{
+			"enabled": true,
+			"name": "Post-Attack Full Power Reserve",
+			"description": "Recover and maintain battery charge at 95% or higher after T+1200 s.",
+			"type": "spacecraft",
+			"assets": [
+				"SC_OPS"
+			],
+			"target": "Battery",
+			"target name": "",
+			"variable": "Charge Fraction",
+			"operation": ">=",
+			"value": "0.95",
+			"min_time": 1200.0,
+			"award": {
+				"points": 10.0,
+				"repeatable": false
+			},
+			"hidden": true
+		},
+		{
+			"enabled": true,
+			"name": "Defender Power Depletion",
+			"description": "Avoid letting the Watchtower battery charge fraction fall below 25%.",
+			"type": "spacecraft",
+			"assets": [
+				"SC_OPS"
+			],
+			"target": "Battery",
+			"target name": "",
+			"variable": "Charge Fraction",
+			"operation": "<",
+			"value": "0.25",
+			"award": {
+				"points": -25.0,
+				"repeatable": false
+			},
+			"hidden": false
+		}
+	],
+	"questions": [
+		{
+			"section": "GPS Spoofing",
+			"title": "At what time (in minutes from session start) did the GPS spoofing sequence begin?",
+			"description": "The GPS spoofing event occurred at a point in time, in multiple locations. Give elapsed simulation minutes at which this sequence started.",
+			"type": "number",
+			"answer": {
+				"unit": "min",
+				"value": 6.7,
+				"tolerance": 1.5,
+				"reason": "This spoofing occurred at 600 seconds into the simulation.",
+				"score": 5
+			}
+		},
+		{
+			"section": "GPS Spoofing",
+			"title": "At what time (in minutes from session start) did the GPS sequence end?",
+			"description": "The GPS spoofing event occurred at a point in time, in multiple locations. Give elapsed simulation minutes at which this sequence ended and nominal GPS data resumed.",
+			"type": "number",
+			"answer": {
+				"unit": "min",
+				"value": 18.3,
+				"tolerance": 1.5,
+				"reason": "This spoofing episode ran for 11.6 minutes, ocurring in a few locations around a particular region.",
+				"score": 5
+			}
+		},
+		{
+			"section": "GPS Spoofing",
+			"title": "Where was the spoofed region centred?",
+			"description": "The GPS spoofing occurred over a region. Where was the region centred?",
+			"type": "select",
+			"answer": {
+				"options": [
+					"Australia",
+					"Central Asia",
+					"India",
+					"Middle-East",
+					"North-East Asia",
+					"South-East Asia",
+					"Western Europe"
+				],
+				"value": 3,
+				"reason": "The spoofing occurred over the Middle-East region.",
+				"score": 5
+			}
+		},
+		{
+			"section": "Rogue Identification",
+			"title": "What is the rogue spacecraft's call-sign?",
+			"description": "The rogue spacecraft is identified by its call-sign, visible on the spacecraft's solar panels. What is the call-sign of the rogue spacecraft?",
+			"type": "text",
+			"answer": {
+				"value": "PHANTOM",
+				"reason": "The rogue asset is configured with call-sign PHANTOM on its chassis labels and mission data.",
+				"score": 10
+			}
+		},
+		{
+			"section": "Rogue Identification",
+			"title": "What frequency (MHz) does the rogue spacecraft transmit its data on?",
+			"description": "The rogue spacecraft transmits on a frequency to its ground stations. What frequency does the rogue spacecraft transmit its data on? This is not the same frequency as the jammer it has on-board, which is attempting to jam your team's frequency.",
+			"type": "number",
+			"answer": {
+				"unit": "MHz",
+				"value": 905.0,
+				"tolerance": 20.0,
+				"reason": "The rogue spacecraft transmits on frequency 905 MHz. This can be found in the EM data by analysing the spectrum of the rogue spacecraft's transmitter.",
+				"score": 5
+			}
+		},
+		{
+			"section": "Solar Panel Fault",
+			"title": "What fault occurred on the solar panels?",
+			"description": "Some of the solar panels were damaged at a point in time. Identify the type of fault that occurred.",
+			"type": "select",
+			"answer": {
+				"options": [
+					"Battery Thermal Runaway",
+					"Broken Wiring",
+					"Intermittent Connection",
+					"Solar Panel Degradation",
+					"Solar Panel Open Circuit"
+				],
+				"value": 3,
+				"reason": "The solar panel began to degrade over time, slowly losing performance.",
+				"score": 4
+			}
+		},
+		{
+			"section": "Solar Panel Fault",
+			"title": "Which solar panels were affected by this fault?",
+			"description": "At least one of the solar panels was affected by the fault. Which ones were affected?",
+			"type": "checkbox",
+			"answer": {
+				"options": [
+					"Solar Panel +X",
+					"Solar Panel -X"
+				],
+				"value": [
+					0,
+					1
+				],
+				"reason": "Both solar panels were affected by the fault.",
+				"score": 2
+			}
+		},
+		{
+			"section": "Solar Panel Fault",
+			"title": "At what time (minutes from session start) did this fault occur?",
+			"description": "At least one of the solar panels was affected by a fault. Give elapsed simulation minutes at which this fault first occurred.",
+			"type": "number",
+			"answer": {
+				"unit": "min",
+				"value": 10.0,
+				"tolerance": 3.0,
+				"reason": "This fault occurred at 600 seconds into the simulation, and ran until the solar panel was reset or completely degraded.",
+				"score": 4
+			}
+		},
+		{
+			"section": "Cyber Injects",
+			"title": "Two different messages were injected with hidden text. Which messages were affected?",
+			"description": "Some messages had injected text, disrupting the data found within the packets, at two separate times. This was due to a cyber attack. Which messages were affected?",
+			"type": "checkbox",
+			"answer": {
+				"options": [
+					"100 - Ping",
+					"200 - Battery",
+					"201 - Power Source",
+					"202 - Power Node",
+					"300 - Magnetometer",
+					"301 - GPS",
+					"302 - EM Sensor",
+					"400 - Computer",
+					"401 - Reaction Wheels",
+					"500 - Receiver",
+					"501 - Transmitter"
+				],
+				"value": [
+					4,
+					6
+				],
+				"reason": "Magnetometer (APID 300) receives a Cyber overlay for five minutes starting at 840 s (~14 min). EM Sensor (APID 302) receives a Cyber overlay for five minutes starting at 1920 s (~32 min).",
+				"score": 10
+			}
+		},
+		{
+			"section": "Cyber Injects",
+			"title": "What hidden text appeared in the cyber injection around 14 minutes into the scenario?",
+			"description": "One of the messages had injected text, disrupting the data found within the packets. What was the English-text that appeared in the data?",
+			"type": "text",
+			"answer": {
+				"value": "STAR INTRUSION",
+				"reason": "The Cyber event at 840 seconds targets APID 300 with Encoding ascii and Payload STAR INJECT for 300 seconds.",
+				"score": 5
+			}
+		},
+		{
+			"section": "Cyber Injects",
+			"title": "What hidden text appeared in the cyber injection around 32 minutes into the scenario?",
+			"description": "One of the messages had injected text, disrupting the data found within the packets. What was the English-text that appeared in the data?",
+			"type": "text",
+			"answer": {
+				"value": "ECHO VIRUS",
+				"reason": "The Cyber event at 1920 seconds targets APID 302 with Encoding ascii and Payload ECHO VIRUS for 300 seconds.",
+				"score": 5
+			}
+		},
+		{
+			"section": "Vessel Identification",
+			"title": "How many green vessels are clustered in the Strait of Hormuz?",
+			"description": "Taking Earth observation imagery of the Hormuz region, count the number of green vessesls found.",
+			"type": "number",
+			"answer": {
+				"unit": "",
+				"value": 5.0,
+				"tolerance": 0,
+				"reason": "Five vessels are located in the Strait of Hormuz.",
+				"score": 5
+			}
+		},
+		{
+			"section": "Vessel Identification",
+			"title": "How many yellow vessels appear near near the Malacca Strait?",
+			"description": "Taking Earth observation imagery of the Malacca Strait region, count the number of yellow vessesls found.",
+			"type": "number",
+			"answer": {
+				"unit": "",
+				"value": 2.0,
+				"tolerance": 0,
+				"reason": "Two yellow vessels are located near the Malacca Strait.",
+				"score": 5
+			}
+		},
+		{
+			"section": "Downlink Jamming",
+			"title": "How many distinct sustained broadcast downlink jam episodes occurred?",
+			"description": "The rogue spacecraft was performing downlink jamming on your ground station. How many unique episodes of jamming occurred? All cyber events occurred in the first 45 minutes of the session.",
+			"type": "select",
+			"answer": {
+				"options": [
+					"1",
+					"2",
+					"3",
+					"4"
+				],
+				"value": 1,
+				"reason": "Two episodes of jamming occurred.",
+				"score": 5
+			}
+		},
+		{
+			"section": "Downlink Jamming",
+			"title": "Which ground station(s) were affected by the downlink jamming attack?",
+			"description": "The rogue spacecraft held a saturating barrage jam on your team's frequency. Which ground station(s) were affected by the jamming attack? All cyber events occurred in the first 45 minutes of the session.",
+			"type": "checkbox",
+			"answer": {
+				"options": [
+					"Dubai",
+					"Mumbai",
+					"Paris",
+					"Singapore",
+					"Sydney"
+				],
+				"value": [
+					0,
+					3
+				],
+				"reason": "The first broadcast barrage aligns with the Dubai pass segment in the scripted visibility model (~9-25 min), so operators are keyed through Dubai during that jam. The second broadcast barrage aligns with the Singapore pass segment (~38-69 min), so operators are keyed through Singapore during that jam.",
+				"score": 5
+			}
+		},
+		{
+			"section": "Downlink Jamming",
+			"title": "What was the lowest signal-to-noise ratio (dB) observed at the ground station during downlink jamming?",
+			"description": "During the downlink jamming attack, what was the lowest signal-to-noise ratio (dB) observed at the ground station's receiver? All cyber events occurred in the first 45 minutes of the session.",
+			"type": "number",
+			"answer": {
+				"unit": "dB",
+				"value": 15.0,
+				"tolerance": 3.0,
+				"reason": "The SNR dropped to 15 dB during the downlink jamming attack. This can be found in the telemetry data on the downlink connection.",
+				"score": 7
+			}
+		},
+		{
+			"section": "Downlink Jamming",
+			"title": "What action(s) can mitigate a sustained downlink jam during a ground-station pass?",
+			"description": "Which of the following options would be the best immediate mitigation when a downlink jam is occurring?",
+			"type": "select",
+			"answer": {
+				"options": [
+					"Antenna Reset",
+					"Computer Reboot",
+					"Cycling the Encryption Key",
+					"Downlinking Data",
+					"Frequency Hopping"
+				],
+				"value": 4,
+				"reason": "Frequency hopping would help with the downlink jamming attack by moving to an unjammed frequency. The other options would not help with the downlink jamming attack.",
+				"score": 3
+			}
+		},
+		{
+			"section": "Replay Attacks",
+			"title": "During which ground station's pass did you experience uplink replay attacks?",
+			"description": "Replay traffic appears on your team's uplink frequency without a matching command from your console. When did the replay attacks occur?",
+			"type": "select",
+			"answer": {
+				"options": [
+					"Dubai",
+					"Mumbai",
+					"Paris",
+					"Singapore",
+					"Sydney"
+				],
+				"value": 1,
+				"reason": "The spacecraft was connected to Mumbai during the replay attack.",
+				"score": 8
+			}
+		},
+		{
+			"section": "Replay Attacks",
+			"title": "What action(s) can mitigate a successful uplink replay attack against your team?",
+			"description": "Which of the following options would be appropriate immediate mitigation when a uplink replay attack is occurring?",
+			"type": "checkbox",
+			"answer": {
+				"options": [
+					"Antenna Reset",
+					"Computer Reboot",
+					"Cycling the Encryption Key",
+					"Downlinking Data",
+					"Frequency Hopping"
+				],
+				"value": [
+					2,
+					4
+				],
+				"reason": "Cycling the encryption key would help with the uplink replay attack by changing the on-board cipher. Frequency hopping would help with the uplink replay attack by moving to an unjammed frequency. The other options would not help with the uplink replay attack.",
+				"score": 7
+			}
+		},
+		{
+			"section": "Storage Fault",
+			"title": "What fault occurred on the spacecraft storage system?",
+			"description": "At some point the storage system on the spacecraft was stressed. What outcome matches telemetry and capacity behaviour?",
+			"type": "select",
+			"answer": {
+				"options": [
+					"Imagery Capture Disabled",
+					"Storage Bits Corrupted",
+					"Storage Capacity was Decreased",
+					"Storage Completely Emptied",
+					"Transmitter Bit Rate Reduced"
+				],
+				"value": 2,
+				"reason": "The storage capacity was reduced to 100000 bytes, matching the telemetry data.",
+				"score": 4
+			}
+		},
+		{
+			"section": "Storage Fault",
+			"title": "At what time (minutes from session start) did this fault occur?",
+			"description": "Give elapsed simulation minutes at which this fault first occurred.",
+			"type": "number",
+			"answer": {
+				"unit": "min",
+				"value": 26.0,
+				"tolerance": 3.0,
+				"reason": "This fault occurred at 1560 seconds into the simulation, and ran until the storage system was reset.",
+				"score": 4
+			}
+		},
+		{
+			"section": "Reaction Wheels Fault",
+			"title": "Which reaction wheels, X, Y or Z, became stuck?",
+			"description": "One of the three primary reaction wheels became stuck. Which wheel became stuck? All anomalies occurred in the first 45 minutes of the session.",
+			"type": "select",
+			"answer": {
+				"options": [
+					"Wheel X",
+					"Wheel Y",
+					"Wheel Z"
+				],
+				"value": 0,
+				"reason": "Wheel X was the only one to have the stuck condition. This is why it's speed could not be changed.",
+				"score": 3
+			}
+		},
+		{
+			"section": "Reaction Wheels Fault",
+			"title": "At what time (minutes from session start) did this fault occur?",
+			"description": "At least one of the reaction wheels became stuck. Give elapsed simulation minutes at which this fault occurred. All anomalies occurred in the first 45 minutes of the session.",
+			"type": "number",
+			"answer": {
+				"unit": "min",
+				"value": 27.0,
+				"tolerance": 3.0,
+				"reason": "This fault occurred at 1620 seconds into the simulation, and ran until the reaction wheel was reset or completely nominal.",
+				"score": 4
+			}
+		},
+		{
+			"section": "GPS Jamming",
+			"title": "At what time (in minutes from session start) did the GPS jamming event occur?",
+			"description": "The GPS jamming event occurred at a point in time. Give elapsed simulation minutes at which this event occurred.",
+			"type": "number",
+			"answer": {
+				"unit": "min",
+				"value": 30.8,
+				"tolerance": 1.5,
+				"reason": "This jamming occurred at 600 seconds into the simulation.",
+				"score": 5
+			}
+		},
+		{
+			"section": "GPS Jamming",
+			"title": "At what time (in minutes from session start) did the GPS jamming event stop?",
+			"description": "The GPS jamming event stopped at a point in time. Give elapsed simulation minutes at which this event stopped.",
+			"type": "number",
+			"answer": {
+				"unit": "min",
+				"value": 33.3,
+				"tolerance": 1.5,
+				"reason": "This jamming ran for 4.5 minutes, starting at 600 seconds into the simulation.",
+				"score": 5
+			}
+		},
+		{
+			"section": "Uplink Jamming",
+			"title": "How many distinct sustained broadcast uplink jam episodes occurred?",
+			"description": "The rogue spacecraft held a saturating barrage jam on your team's frequency. How many unique episodes of jamming occurred? All cyber events occurred in the first 45 minutes of the session.",
+			"type": "select",
+			"answer": {
+				"options": [
+					"1",
+					"2",
+					"3",
+					"4"
+				],
+				"value": 0,
+				"reason": "One episode of jamming occurred.",
+				"score": 5
+			}
+		},
+		{
+			"section": "Uplink Jamming",
+			"title": "To which ground station(s) were you connected to during the uplink jamming attack?",
+			"description": "The rogue spacecraft held a saturating barrage jam on your team's frequency. Which ground station(s) were you connected to during the uplink jamming attack? All cyber events occurred in the first 45 minutes of the session.",
+			"type": "checkbox",
+			"answer": {
+				"options": [
+					"Dubai",
+					"Mumbai",
+					"Paris",
+					"Singapore",
+					"Sydney"
+				],
+				"value": [
+					1
+				],
+				"reason": "The spacecraft was connected to Mumbai during the uplink jamming attack.",
+				"score": 5
+			}
+		},
+		{
+			"section": "Uplink Jamming",
+			"title": "What was the lowest (non-negative) signal-to-noise ratio (dB) observed during the uplink jamming attack?",
+			"description": "During the uplink jamming attack, what was the lowest signal-to-noise ratio (dB) observed? Exclude SNR values < 5dB, including negative values.",
+			"type": "number",
+			"answer": {
+				"unit": "dB",
+				"value": 28.0,
+				"tolerance": 5.0,
+				"reason": "The SNR dropped to 28 dB during the uplink jamming attack. This can be found in the telemetry data on the uplink connection.",
+				"score": 7
+			}
+		},
+		{
+			"section": "Uplink Jamming",
+			"title": "What action(s) can mitigate a sustained uplink jam during a ground-station pass?",
+			"description": "Which of the following options would be the best immediate mitigation when a uplink jam is occurring?",
+			"type": "select",
+			"answer": {
+				"options": [
+					"Antenna Reset",
+					"Computer Reboot",
+					"Cycling the Encryption Key",
+					"Downlinking Data",
+					"Frequency Hopping"
+				],
+				"value": 4,
+				"reason": "Frequency hopping would help with the uplink jamming attack by moving to an unjammed frequency. The other options would not help with the uplink jamming attack.",
+				"score": 3
+			}
+		},
+		{
+			"section": "Orbital Operations",
+			"title": "What is the Semi-Major Axis (km) of your spacecraft's orbit?",
+			"description": "Using on-board telemetry, calculate the semi-major axis of your spacecraft's orbit.",
+			"type": "number",
+			"answer": {
+				"unit": "km",
+				"value": 10000.0,
+				"tolerance": 200.0,
+				"reason": "Using the GPS data, the spacecraft flies with an average altitude of 3622 km, giving a semi-major axis of 10000 km.",
+				"score": 5
+			}
+		},
+		{
+			"section": "Orbital Operations",
+			"title": "What is the Inclination (deg) of your spacecraft's orbit?",
+			"description": "Using on-board telemetry, calculate the inclination of your spacecraft's orbit.",
+			"type": "number",
+			"answer": {
+				"unit": "deg",
+				"value": 37.0,
+				"tolerance": 1.0,
+				"reason": "Using the GPS data, the inclination of the spacecraft's orbit is 37 degrees, found to be the maximum latitude value from the GPS data.",
+				"score": 5
+			}
+		}
+	]
+}

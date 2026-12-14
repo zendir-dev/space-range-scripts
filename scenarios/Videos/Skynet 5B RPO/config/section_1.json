@@ -1,0 +1,213 @@
+{
+  "metadata": {
+    "name": "SKYNET 5B RPO - Scene 1 Establish",
+    "description": "SKYNET 5B alone at GEO for the establishing shot.",
+    "brief": "# Filming state\nBlue controls SKYNET 5B only. RED-1 is absent so the opening shot shows one asset. On-screen: SKYNET 5B · 25°E · 35,786 km. Studio only. Coasting beauty may use 50–100x in admin; default is 8x."
+  },
+  "simulation": {
+    "epoch": "2026/01/15 00:00:00",
+    "speed": 8.0,
+    "step_size": 0.1,
+    "integrator": "Euler",
+    "end_time": 1200.0
+  },
+  "universe": {
+    "atmosphere": false,
+    "magnetosphere": false,
+    "gps": true,
+    "cloud_opacity": 0.4,
+    "cloud_contrast": 2.0,
+    "ambient_light": 0.3
+  },
+  "ground_stations": {
+    "locations": [
+      "Madrid",
+      "London",
+      "Athens",
+      "Ankara"
+    ],
+    "min_elevation": 5,
+    "max_range": 0,
+    "scale": 100
+  },
+  "teams": [
+    {
+      "enabled": true,
+      "id": 525001,
+      "password": "SKYNET5B",
+      "name": "Blue",
+      "key": 25,
+      "frequency": 8000.0,
+      "collection": "Blue",
+      "color": "#18D5FF"
+    }
+  ],
+  "assets": {
+    "space": [
+      {
+        "id": "SC_SKYNET_5B",
+        "name": "SKYNET 5B",
+        "orbit": {
+          "planet": "Earth",
+          "values": [
+            42164.0,
+            0.0,
+            5.2,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "offset": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "physics": {
+          "override_mass": true,
+          "mass": 2400.0,
+          "center_of_mass": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "inertia_tensor": [
+            [
+              200.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              200.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              200.0
+            ]
+          ]
+        },
+        "visualization": {
+          "mesh": "/ZendirAssetsSpace/Blueprints/Spacecraft/Landsat8/BP_Z_SC_Landsat8_Chassis",
+          "scale": 400.0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reflectivity": 0.5
+        },
+        "controller": {
+          "safe_fraction": 0.1,
+          "capture_tax": 0.001,
+          "downlink_tax": 0.01,
+          "ping_interval": 5.0,
+          "reset_interval": 30.0,
+          "jamming_multiplier": 1.0,
+          "enable_rpo_software": false
+        },
+        "components": [
+          {
+            "class": "Solar Panel",
+            "name": "SAW-5B Solar Array",
+            "mesh": "None",
+            "enabled": true,
+            "data": {
+              "Area": 2.0,
+              "Efficiency": 0.3,
+              "Mass": 20.0
+            }
+          },
+          {
+            "class": "Battery",
+            "name": "BAT-5B Li-Ion Module",
+            "mesh": "None",
+            "enabled": true,
+            "data": {
+              "Nominal Capacity": 200.0,
+              "Charge Fraction": 0.9,
+              "Mass": 25.0
+            }
+          },
+          {
+            "class": "Computer",
+            "name": "OBC-5B Flight Computer",
+            "mesh": "None",
+            "enabled": true,
+            "data": {
+              "Mass": 8.0
+            }
+          },
+          {
+            "class": "Reaction Wheels",
+            "name": "ADCS-5B Reaction Wheels",
+            "mesh": "None",
+            "enabled": true,
+            "data": {
+              "Mass": 15.0
+            }
+          },
+          {
+            "class": "GPS Sensor",
+            "name": "GNSS-5B Receiver",
+            "mesh": "None",
+            "enabled": true,
+            "data": {
+              "Mass": 2.0
+            }
+          },
+          {
+            "class": "Receiver",
+            "name": "RX-5B Command Receiver",
+            "mesh": "None",
+            "enabled": true,
+            "data": {
+              "Antenna Gain": 6.0,
+              "Mass": 3.0
+            }
+          },
+          {
+            "class": "Transmitter",
+            "name": "TX-5B X-Band Transmitter",
+            "mesh": "None",
+            "enabled": true,
+            "data": {
+              "Antenna Gain": 6.0,
+              "Bit Rate": 20000.0,
+              "Mass": 3.0
+            }
+          },
+          {
+            "class": "Storage",
+            "name": "SSR-5B Mission Recorder",
+            "mesh": "None",
+            "enabled": true,
+            "data": {
+              "Mass": 6.0
+            }
+          }
+        ]
+      }
+    ],
+    "collections": [
+      {
+        "id": "Blue",
+        "space_assets": [
+          "SC_SKYNET_5B"
+        ]
+      }
+    ],
+    "neutral": []
+  },
+  "objects": {
+    "ground": [],
+    "space": []
+  },
+  "events": [],
+  "questions": []
+}
