@@ -236,7 +236,7 @@ Opens the circuit when branch current exceeds a threshold for long enough. Optio
 
 ### Power Current Limiter
 
-Reduces or blocks current when the branch exceeds `Current Limit`.
+Holds the branch current at `Current Limit` when the branch would draw more, without opening the circuit. The limiter is in series, so the current it draws from upstream equals the current it delivers.
 
 ```json
 {
