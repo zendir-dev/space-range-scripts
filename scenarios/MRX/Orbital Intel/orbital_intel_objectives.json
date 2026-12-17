@@ -1037,7 +1037,7 @@
 			],
 			"target": "Battery-IntermittentConnectionErrorModel",
 			"target name": "",
-			"variable": "Is Enabled",
+			"variable": "Is Simulating",
 			"operation": "==",
 			"value": "false",
 			"min_time": 6020.0,
